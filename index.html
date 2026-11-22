@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <script>(function(){try{var t=localStorage.getItem("brTheme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
-    <title>Unit Counter &amp; 1v1 Comparison - Battle Realms (Zen Edition)</title>
+    <title>Unit Counter & 1v1 Comparison - Battle Realms (Zen Edition)</title>
     <style>
         :root {
             color-scheme: dark;
@@ -349,17 +350,6 @@
         .sticky-reset-btn:hover {
             background-color: var(--accent-color);
             color: var(--on-accent);
-        }
-
-        .sticky-guide-btn {
-            padding: 4px 8px;
-            line-height: 1.2;
-        }
-
-        .sticky-guide-btn.is-off {
-            background-color: var(--accent-color);
-            color: var(--on-accent);
-            opacity: 0.75;
         }
 
         .sticky-bar-header {
@@ -954,6 +944,30 @@
     .dmg-5-grid.n1 { grid-template-columns: calc((100% - 24px) / 3); justify-content: center; max-width: none; }
     .dmg-5-grid.n2 { grid-template-columns: repeat(2, calc((100% - 24px) / 3)); justify-content: center; }
 }
+
+/* ===== v1.0.1: mobile ngang (641px - 1000px; <=640 là mobile dọc, >1000 là tablet/PC) =====
+   Lấy bề rộng làm chuẩn. >= 3 cột: lưới 3 cột mỗi hàng, mỗi cột 1/3 khung, dồn trái (không căn giữa); riêng 4 cột: lưới 2x2, mỗi cột 1/2 khung.
+   < 3 cột (1-2): xếp ngang 1 hàng, căn giữa, mỗi cột 1/2 khung. Áp cho lưới ở cấp thẻ (tab 1: tộc / nhóm Tier; tab 2: tộc / loại sát thương).
+   Lưới tộc nằm TRONG nhóm Tier (tab 1, hiển thị 1 tộc) không thuộc quy tắc này, giữ nguyên. */
+@media (min-width: 641px) and (max-width: 1000px) {
+    /* 4 cột (4 tộc / 4 loại sát thương): lưới 2x2, mỗi cột 1/2 khung */
+    .target-card > .clan-grid, .target-card .tier-panel > .clan-grid, .target-card > .dmg-5-grid.n4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: start; max-width: none; margin: 0;
+    }
+    .target-card > .clan-grid.cols-3, .target-card .tier-panel > .clan-grid.cols-3,
+    .target-card > .dmg-5-grid, .target-card > .dmg-5-grid.n3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: start; max-width: none; margin: 0;
+    }
+    .target-card > .clan-grid.cols-2, .target-card .tier-panel > .clan-grid.cols-2, .target-card > .dmg-5-grid.n2 {
+        grid-template-columns: repeat(2, calc((100% - 12px) / 2)); justify-content: center; max-width: none; margin: 0;
+    }
+    .target-card > .clan-grid.cols-1, .target-card .tier-panel > .clan-grid.cols-1, .target-card > .dmg-5-grid.n1 {
+        grid-template-columns: calc((100% - 12px) / 2); justify-content: center; max-width: none; margin: 0;
+    }
+    .target-card > .single-clan-tiers-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; justify-content: start; max-width: none; }
+    .target-card > .single-clan-tiers-grid.cols-2 { grid-template-columns: repeat(2, calc((100% - 16px) / 2)) !important; justify-content: center; max-width: none; }
+    .target-card > .single-clan-tiers-grid.cols-1 { grid-template-columns: calc((100% - 16px) / 2) !important; justify-content: center; max-width: none; }
+}
         /* COMPARISON STYLES */
         .vs-badge {
             background-color: var(--accent-color);
@@ -1290,17 +1304,17 @@
         .sticky-badge[hidden] { display: none; }
 
         /* Ô tìm nhanh (tab Database Changes): ô nhập + dropdown chọn cột */
-        .dd-search-row { display: flex; align-items: center; gap: 6px; }
-        .dd-search-row .msel { flex: 0 0 auto; }
-        .dd-search-row .msel-btn { min-width: 130px; }
-        .sticky-filter-bar .dd-search-row input[type="text"] { min-width: 150px; flex: 1 1 auto; }
+        .dd-search-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); align-items: center; gap: 6px; }
+        .dd-search-row .msel { width: 100%; min-width: 0; }
+        .dd-search-row .msel-btn { min-width: 0; padding: 0 8px; }
+        .sticky-filter-bar .dd-search-row input[type="text"] { min-width: 0; width: 100%; }
 
         @media (max-width: 640px) {
             .sticky-filter-bar .msel-btn { min-width: 0; padding: 6px 8px; font-size: 0.85em; }
             .sticky-filter-bar .dd-search-row .msel-btn { min-width: 0; }
             .dd-search-group { grid-column: 1 / -1; }
-            .sticky-filter-bar .dd-search-row input[type="text"] { min-width: 0 !important; width: auto !important; flex: 1 1 0; }
-            .dd-search-row .msel { flex: 0 0 42%; width: 42%; min-width: 0; max-width: 42%; overflow: hidden; }
+            .sticky-filter-bar .dd-search-row input[type="text"] { min-width: 0 !important; width: 100% !important; }
+            .dd-search-row .msel { width: 100%; min-width: 0; max-width: none; overflow: hidden; }
             .dd-search-row .msel-btn { width: 100%; }
         }
 
@@ -1316,8 +1330,8 @@
     .sticky-filter-bar .select-group > .sort-toggle-btn { width: 100%; min-width: 0; box-sizing: border-box; }
     .sticky-filter-bar .select-group > .sort-toggle-btn { display: block; padding: 0 8px; line-height: calc(var(--ctl-h) - 2px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sticky-filter-bar .msel-btn { min-width: 0; }
-    .dd-search-row .msel { flex: 0 0 120px; width: 120px; min-width: 0; }
-    .sticky-filter-bar .dd-search-row input[type="text"] { min-width: 0; width: auto; flex: 1 1 0; }
+    .dd-search-row .msel { width: 100%; min-width: 0; }
+    .sticky-filter-bar .dd-search-row input[type="text"] { min-width: 0; width: 100%; }
 }
 
 /* ===== v6.9.2: mọi ô điều khiển trong Sticky bar CÙNG chiều cao + thẳng hàng; ô chọn thường cắt chữ dài bằng "..." ===== */
@@ -1327,7 +1341,8 @@
 .sticky-filter-bar .select-group > input,
 .sticky-filter-bar .select-group > .sort-toggle-btn,
 .sticky-filter-bar .select-group > .msel > .msel-btn,
-.sticky-filter-bar .dd-search-row > input,
+.sticky-filter-bar .dd-search-row input,
+.sticky-filter-bar .select-group > .clear-wrap > input,
 .sticky-filter-bar .dd-search-row .msel-btn { height: var(--ctl-h); box-sizing: border-box; margin: 0; }
 .sticky-filter-bar .select-group > select {
     -webkit-appearance: none; appearance: none;
@@ -1342,6 +1357,82 @@
 @media (max-width: 640px) {
     .sticky-filter-bar .select-group > select { padding: 0 26px 0 8px; background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%; }
 }
+
+/* ===== v1.0.3: ô tìm nhanh tab 4 = ô nhập : dropdown cột = 7:3 ở MỌI bề rộng (grid 7fr 3fr, xem .dd-search-row ở trên) ===== */
+
+/* ===== v1.0.3: mobile ngang (641px - 1000px): ô lọc tab 1, 2, 4 xếp lưới 3 cột đều, dồn trái => tối đa 3 hàng (tab 4 có 9 ô = 3 hàng). Tab 3 giữ nguyên (1 hàng). ===== */
+@media (min-width: 641px) and (max-width: 1000px) {
+    .sticky-filter-bar .sticky-filter-group:not([data-tab="tabCompare"]) { width: 100%; }
+    .sticky-filter-bar .sticky-filter-group:not([data-tab="tabCompare"]) .sticky-filter-row {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; justify-content: stretch; align-items: end;
+    }
+    .sticky-filter-bar .sticky-filter-group:not([data-tab="tabCompare"]) .sticky-filter-row > .select-group { width: 100%; }
+}
+
+/* ===== v1.0.3: PC (> 1000px), tab 4: lưới 2 hàng x 5 cột đều (thẳng cột). 8 ô đầu mỗi ô 1 cột; ô 9 (tìm nhanh = ô nhập + dropdown 7:3) chiếm 2 cột cuối. ===== */
+@media (min-width: 1001px) {
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabDbDiff"] { width: 100%; }
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabDbDiff"] .sticky-filter-row {
+        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; justify-content: stretch; align-items: end;
+    }
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabDbDiff"] .sticky-filter-row > .select-group { width: 100%; }
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabDbDiff"] .sticky-filter-row > .dd-search-group { grid-column: span 2; }
+}
+        /* ===== MENU CÀI ĐẶT, NÚT GHIM, NÚT XÓA Ô NHẬP (v1.0.4) ===== */
+        .sticky-title-group { position: relative; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+        .sticky-gear-btn {
+            background: none; border: none; padding: 0 2px; margin: 0;
+            font: inherit; line-height: 1; color: inherit; cursor: pointer; border-radius: 4px;
+        }
+        .sticky-gear-btn:hover, .sticky-gear-btn[aria-expanded="true"] { opacity: 0.75; }
+        .sticky-gear-btn:focus-visible, .sticky-pin-btn:focus-visible, .input-clear-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+
+        .sticky-settings-menu {
+            display: none; position: absolute; top: calc(100% + 8px); left: 0;
+            min-width: 230px; max-width: calc(100vw - 32px); box-sizing: border-box;
+            background-color: var(--card-bg); border: 1px solid var(--border-3); border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.7); padding: 6px; z-index: 1200;
+            text-align: left; font-size: 14px; font-weight: normal; color: var(--text-main);
+        }
+        .sticky-settings-menu.open { display: block; }
+        .stg-reset {
+            display: block; width: 100%; box-sizing: border-box; margin: 0 0 4px 0; padding: 7px 8px;
+            background-color: var(--surface-2); color: var(--accent-color); border: 1px solid var(--border-2);
+            border-radius: 6px; font-size: 0.9em; font-weight: bold; text-align: left; cursor: pointer;
+        }
+        .stg-reset:hover { border-color: var(--accent-color); }
+        .sticky-settings-menu label.stg-opt {
+            display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 6px; cursor: pointer;
+            color: var(--text-main); font-size: 0.92em; font-weight: normal; white-space: nowrap;
+        }
+        .sticky-settings-menu label.stg-opt:hover { background-color: var(--surface-2); }
+        .stg-opt input { margin: 0; accent-color: var(--accent-color); }
+
+        /* Nút ghim (bên trái nút Reset): chỉ hiện khi thanh đang mở */
+        .sticky-pin-btn {
+            background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 6px;
+            font-size: 0.95em; line-height: 1; cursor: pointer; opacity: 0.6; transition: all 0.2s ease;
+        }
+        .sticky-pin-btn:hover { opacity: 1; }
+        .sticky-pin-btn.active { opacity: 1; background-color: var(--accent-color); border-color: var(--accent-color); }
+        .sticky-filter-bar.is-collapsed .sticky-pin-btn { display: none !important; }
+
+        /* Ẩn hướng dẫn của mọi tab */
+        body.hide-help .tab-rule-box { display: none !important; }
+
+        /* Ô nhập có nút xóa ở cuối (tab 4: ô 6 và ô 9) */
+        .sticky-filter-bar .select-group > .clear-wrap, .sticky-filter-bar .dd-search-row > .clear-wrap { position: relative; display: block; width: 100%; min-width: 0; }
+        .sticky-filter-bar .clear-wrap > input[type] { width: 100%; min-width: 0 !important; box-sizing: border-box; padding-right: 26px; }
+        .clear-wrap > input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+        .clear-wrap > input[type="number"]::-webkit-inner-spin-button, .clear-wrap > input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        .input-clear-btn {
+            position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+            display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0;
+            border: none; border-radius: 50%; background: transparent; color: var(--text-sub);
+            font-size: 0.8em; line-height: 1; cursor: pointer;
+        }
+        .input-clear-btn[hidden] { display: none; }
+        .input-clear-btn:hover { background-color: var(--accent-color); color: var(--on-accent); }
         /* INFO BUTTON & TOOLTIP STYLES */
         .info-btn {
             display: inline-flex;
@@ -1566,75 +1657,6 @@
             }
         }
 
-        /* ===== TOOLTIP CHUNG (v6.9.9) =====
-           Cách dùng: gắn data-tip="nội dung" lên phần tử (KHÔNG dùng thuộc tính title; giữ aria-label cho trình đọc màn hình).
-           Tùy chọn: data-tip-end (căn mép phải, dùng cho nút sát lề phải), data-tip-top (hiện phía trên thay vì phía dưới).
-           Chỉ dùng biến CSS của css_10 nên tự đổi theo theme Sáng/Tối. Đổi chữ bằng JS: el.setAttribute('data-tip', ...). */
-        [data-tip] { position: relative; }
-
-        [data-tip]::after,
-        [data-tip]::before {
-            visibility: hidden;
-            opacity: 0;
-            pointer-events: none;
-            position: absolute;
-            z-index: 1100;
-            transition: opacity 0.15s ease, visibility 0.15s ease;
-        }
-
-        [data-tip]::after {
-            content: attr(data-tip);
-            top: calc(100% + 9px);
-            left: 50%;
-            transform: translateX(-50%);
-            width: max-content;
-            max-width: min(260px, calc(100vw - 32px));
-            box-sizing: border-box;
-            padding: 6px 12px;
-            border-radius: 6px;
-            border: 1px solid var(--border-3);
-            background-color: var(--surface-2);
-            color: var(--text-strong);
-            box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.6);
-            font-size: 12px;
-            font-weight: normal;
-            line-height: 1.4;
-            text-align: left;
-            text-transform: none;
-            white-space: normal;
-        }
-
-        /* Mũi tên: hình vuông xoay 45 độ, có viền cùng màu khung */
-        [data-tip]::before {
-            content: "";
-            top: calc(100% + 4px);
-            left: 50%;
-            width: 8px;
-            height: 8px;
-            margin-left: -4px;
-            box-sizing: border-box;
-            background-color: var(--surface-2);
-            border-top: 1px solid var(--border-3);
-            border-left: 1px solid var(--border-3);
-            transform: rotate(45deg);
-        }
-
-        [data-tip][data-tip-end]::after { left: auto; right: 0; transform: none; }
-        [data-tip][data-tip-end]::before { left: auto; right: 14px; margin-left: 0; }
-
-        [data-tip][data-tip-top]::after { top: auto; bottom: calc(100% + 9px); }
-        [data-tip][data-tip-top]::before { top: auto; bottom: calc(100% + 4px); transform: rotate(225deg); }
-
-        @media (hover: hover) {
-            [data-tip]:hover::after, [data-tip]:hover::before { visibility: visible; opacity: 1; }
-        }
-        [data-tip]:focus-visible::after, [data-tip]:focus-visible::before { visibility: visible; opacity: 1; }
-
-        /* Mobile (<= 640px): cụm nút của Sticky bar nằm sát lề TRÁI nên tooltip căn mép trái (nếu không sẽ tràn ra ngoài màn hình) */
-        @media (max-width: 640px) {
-            .sticky-bar-actions [data-tip][data-tip-end]::after { right: auto; left: 0; }
-            .sticky-bar-actions [data-tip][data-tip-end]::before { right: auto; left: 10px; }
-        }
         /* ===== MENU + CỤM TAB GẦN ĐÂY (v6.6.5) ===== */
         #stickyBarTitle { white-space: nowrap; flex: 0 0 auto; }
         .sticky-bar-actions { flex: 0 0 auto; }
@@ -1783,8 +1805,8 @@
         <button id="langViBtn" class="lang-btn" onclick="setLanguage('vi')">🇻🇳 Tiếng Việt</button>
     </div>
 
-    <h1>Battle Realms Lookup &amp; Comparison Tool</h1>
-    <p class="subtitle">Unit Counter Lookup &amp; 1v1 Comparison (Zen Edition)</p>
+    <h1>Battle Realms Data Lookup</h1>
+    <p class="subtitle">Unit Counter Lookup & 1v1 Comparison (Zen Edition)</p>
 
     <!-- TAB NAVIGATION -->
     <div class="tab-nav" id="mainTabNav">
@@ -1799,15 +1821,15 @@
     <div id="rulesLookup" class="rules-info tab-rule-box">
         <strong>📖 How to Use Counter Lookup:</strong><br>
         • <strong>Target Selection:</strong> Select a target unit to inspect its armor multipliers and damage types. Counter units are grouped into Tier 1, 2, and 3 tabs by effectiveness. Click each available tab to view the full unit list.<br>
-        • <strong>Safe &amp; Dominant Counters (Tier 1):</strong> Deals high damage (≥125%) to the target while taking equal or lower in return (Deals ≥ Takes).<br>
+        • <strong>Safe & Dominant Counters (Tier 1):</strong> Deals high damage (≥125%) to the target while taking equal or lower in return (Deals ≥ Takes).<br>
         • <strong>Effective Counters (Tier 2):</strong> Deals standard damage (100%) to the target while taking equal or lower in return.<br>
-        • <strong>High-Risk Counters (Tier 3):</strong> Deals effective damage (≥100%) to the target while taking heavier damage in return (Deals &lt; Takes).
+        • <strong>High-Risk Counters (Tier 3):</strong> Deals effective damage (≥100%) to the target while taking heavier damage in return (Deals < Takes).
     </div>
 
     <div id="rulesWeakness" class="rules-info tab-rule-box" style="display: none;">
         <strong>📖 How to Use Resistance Filter:</strong><br>
-        • <strong>Resistance Category:</strong> Choose between Weak Resistance (units taking ≥ 100% damage, sorted high → low) or Strong Resistance (units taking &lt; 100% damage, sorted low → high).<br>
-        • <strong>Damage &amp; Unit Type:</strong> Select an attack damage type and filter by melee or missile units.<br>
+        • <strong>Resistance Category:</strong> Choose between Weak Resistance (units taking ≥ 100% damage, sorted high → low) or Strong Resistance (units taking < 100% damage, sorted low → high).<br>
+        • <strong>Damage & Unit Type:</strong> Select an attack damage type and filter by melee or missile units.<br>
         • <strong>Custom Sort:</strong> Click the sort button anytime to reverse the order.
     </div>
 
@@ -1822,7 +1844,7 @@
         <strong>📖 How to Use Database Changes:</strong><br>
         • <strong>Load files:</strong> Choose the OLD and the NEW game database (.xlsx), then click Compare. Every sheet is compared. The optional rules file adds readable names next to numeric codes and marks player-relevant sheets.<br>
         • <strong>Matching:</strong> Rows are matched by their first column (usually Type); Enum_* sheets are matched by Description. Differences are cell value changes, added / removed rows, added / removed columns and added / removed sheets.<br>
-        • <strong>Filters:</strong> Use the Quick Filters bar to narrow the list by sheet, change type, field, keyword, numeric change size or direction. Open the summary panel, then click a sheet row to filter instantly. Results can be exported to CSV.
+        • <strong>Filters:</strong> Use the Quick Filters bar to narrow the list by sheet, change type, field, keyword, numeric change size or direction. In the overview panel, click any filter chip or sheet row (in the summary by sheet) to filter instantly. Results can be exported to CSV.
     </div>
 
     <!-- STICKY FILTER BAR (SHARED ACROSS ALL TABS) -->
@@ -1831,8 +1853,16 @@
     <div class="sticky-filter-bar hide-sticky-pills is-pinned is-collapsed" id="stickyFilterBar">
         <div class="sticky-bar-header">
             <div class="sticky-bar-title">
-                <span id="stickyBarTitle">⚙️ Quick Filters</span>
-                <span class="sticky-badge" id="stickyBadge" hidden=""></span>
+                <div class="sticky-title-group" id="stickyTitleGroup">
+                    <button type="button" class="sticky-gear-btn" id="stickyGearBtn" aria-haspopup="true" aria-expanded="false" aria-controls="stickySettingsMenu">⚙️</button>
+                    <span id="stickyBarTitle">Quick Filters</span>
+                    <div class="sticky-settings-menu" id="stickySettingsMenu">
+                        <button type="button" class="stg-reset" id="stgReset">↺ Restore defaults</button>
+                        <label class="stg-opt"><input type="checkbox" id="stgAutoOpen" checked><span id="stgAutoOpenTxt">Auto-open Quick Filters</span></label>
+                        <label class="stg-opt"><input type="checkbox" id="stgHideHelp"><span id="stgHideHelpTxt">Hide instructions</span></label>
+                    </div>
+                </div>
+                <span class="sticky-badge" id="stickyBadge" hidden></span>
                 <div class="sticky-tab-pills" id="stickyTabPills">
                     <div class="tab-menu-wrap" id="stickyMenuWrap">
                         <button type="button" class="tab-menu-btn" id="stickyMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="stickyMenuDropdown"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Menu</span></button>
@@ -1842,8 +1872,8 @@
                 </div>
             </div>
             <div class="sticky-bar-actions" style="display: flex; align-items: center; gap: 10px;">
-                <button type="button" id="stickyGuideBtn" class="sticky-reset-btn sticky-guide-btn" onclick="event.stopPropagation(); toggleGuideVisibility()" data-tip="Hide the guide on all tabs" data-tip-end="" aria-label="Hide the guide on all tabs" aria-pressed="false">📖</button>
-                <button type="button" id="stickyResetBtn" class="sticky-reset-btn" onclick="event.stopPropagation(); resetCurrentTabFilters()" data-tip="Reset filters to default" data-tip-end="" aria-label="Reset filters to default">🔄 Reset</button>
+                <button type="button" id="stickyPinBtn" class="sticky-pin-btn" aria-pressed="false">📌</button>
+                <button type="button" id="stickyResetBtn" class="sticky-reset-btn" onclick="event.stopPropagation(); resetCurrentTabFilters()" title="Reset filters to default">🔄 Reset</button>
                 <span class="sticky-hint-text" id="stickyHintText">Click bar to expand filters</span>
             </div>
         </div>
@@ -1881,7 +1911,7 @@
                         <label for="stickyResistanceCategorySelect" id="lblResistanceCategory">1. Resistance Category:</label>
                         <select id="stickyResistanceCategorySelect">
                             <option value="weak">Weak Resistance (≥ 100%)</option>
-                            <option value="strong">Strong Resistance (&lt; 100%)</option>
+                            <option value="strong">Strong Resistance (< 100%)</option>
                         </select>
                     </div>
                     <div class="select-group">
@@ -1935,10 +1965,10 @@
                     <div class="select-group"><label id="lblDdField">3. Field:</label><div class="msel" id="ddFField"></div></div>
                     <div class="select-group"><label for="ddFValKind" id="lblDdValKind">4. Value kind:</label><select id="ddFValKind"><option value="ALL">All</option></select></div>
                     <div class="select-group"><label for="ddFDir" id="lblDdDir">5. Direction:</label><select id="ddFDir"><option value="ALL">All</option></select></div>
-                    <div class="select-group"><label for="ddFMinPct" id="lblDdMinPct">6. Min change (%):</label><input type="number" id="ddFMinPct" min="0" step="any" value=""></div>
+                    <div class="select-group"><label for="ddFMinPct" id="lblDdMinPct">6. Min change (%):</label><div class="clear-wrap"><input type="number" id="ddFMinPct" min="0" step="any" value=""><button type="button" class="input-clear-btn" data-clear-for="ddFMinPct" hidden>✕</button></div></div>
                     <div class="select-group"><label id="lblDdType">7. Change type:</label><div class="msel" id="ddFType"></div></div>
                     <div class="select-group"><label for="ddFSort" id="lblDdSort">8. Sort:</label><select id="ddFSort"><option value="DEFAULT">Default</option></select></div>
-                    <div class="select-group dd-search-group"><label for="ddFKeyword" id="lblDdKeyword">9. Quick search:</label><div class="dd-search-row"><input type="text" id="ddFKeyword" autocomplete="off"><div class="msel msel-compact" id="ddFSearchCols"></div></div></div>
+                    <div class="select-group dd-search-group"><label for="ddFKeyword" id="lblDdKeyword">9. Quick search:</label><div class="dd-search-row"><div class="clear-wrap"><input type="text" id="ddFKeyword" autocomplete="off"><button type="button" class="input-clear-btn" data-clear-for="ddFKeyword" hidden>✕</button></div><div class="msel msel-compact" id="ddFSearchCols"></div></div></div>
                 </div>
             </div>
         </div>
@@ -2689,88 +2719,12 @@ const RAW_UNITS = [
   {"id":"l_soban","name":"Soban","clan":"Lotus","melee":"Blunt","missile":"-","c":0.5,"b":1.5,"p":1,"e":0.5,"m":1.5,"skill":"-","gameType":109,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false}
 ];
 BR_DATASETS.push({ key: 'RAW_UNITS', label: 'Gốc / Original (v1.60.2)', units: RAW_UNITS });
-const UPDATE211126_UNITS = [
-  {"id":"d_spearman","name":"Spearman","clan":"Dragon","melee":"Piercing","missile":"-","c":0.66,"b":0.5,"p":0.75,"e":1,"m":1.25,"skill":"Magical","gameType":8,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_archer","name":"Archer","clan":"Dragon","melee":"Blunt","missile":"Piercing","c":1.1,"b":0.65,"p":0.8,"e":1.1,"m":0.5,"skill":"Explosive","gameType":0,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_chemist","name":"Chemist","clan":"Dragon","melee":"Blunt","missile":"Explosive","c":1.45,"b":1.1,"p":1,"e":0.5,"m":0.5,"skill":"-","gameType":1,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_geisha","name":"Geisha","clan":"Dragon","melee":"Blunt","missile":"-","c":1,"b":1,"p":1,"e":1,"m":1,"skill":"-","gameType":3,"meleePrimary":false,"healer":true,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_pk_cannoneer","name":"PK Cannoneer","clan":"Dragon","melee":"Blunt","missile":"Explosive","c":1.5,"b":0.25,"p":0.75,"e":1.35,"m":0.5,"skill":"Piercing","gameType":6,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_dragon_warrior","name":"Dragon Warrior","clan":"Dragon","melee":"Cutting","missile":"Magic","c":1.4,"b":0.85,"p":0.5,"e":0.5,"m":0.5,"skill":"Explosive","gameType":2,"meleePrimary":true,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_kabuki","name":"Kabuki Warrior","clan":"Dragon","melee":"Magic","missile":"Magic","c":0.4,"b":1.35,"p":0.75,"e":0.25,"m":0.6,"skill":"-","gameType":4,"meleePrimary":true,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_samurai","name":"Samurai","clan":"Dragon","melee":"Cutting","missile":"Piercing","c":0.25,"b":0.5,"p":0.88,"e":1.5,"m":1.5,"skill":"Explosive","gameType":7,"meleePrimary":true,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_battle_maiden","name":"Battle Maiden","clan":"Dragon","melee":"Cutting","missile":"Cutting","c":1.25,"b":1.5,"p":0.85,"e":0.75,"m":0.5,"skill":"-","gameType":116,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_guardian","name":"Guardian","clan":"Dragon","melee":"Blunt","missile":"-","c":1.25,"b":0.5,"p":0.88,"e":1.25,"m":0.75,"skill":"Explosive","gameType":118,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_otomo","name":"Otomo","clan":"Dragon","melee":"Cutting","missile":"-","c":0.25,"b":0.25,"p":0.88,"e":0.75,"m":1.5,"skill":"-","gameType":105,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_tao","name":"Tao","clan":"Dragon","melee":"Blunt","missile":"-","c":0.5,"b":1.5,"p":1,"e":0.5,"m":1.5,"skill":"-","gameType":110,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_arah","name":"Arah","clan":"Dragon","melee":"Cutting","missile":"Piercing","c":1.5,"b":1.5,"p":0.88,"e":0.25,"m":0.5,"skill":"-","gameType":85,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_teppo","name":"Teppo","clan":"Dragon","melee":"Blunt","missile":"Explosive","c":1,"b":1.25,"p":0.88,"e":0.5,"m":1.25,"skill":"-","gameType":141,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_kazan","name":"Kazan","clan":"Dragon","melee":"Blunt","missile":"Explosive","c":1.5,"b":1.5,"p":0.88,"e":0.5,"m":0.25,"skill":"-","gameType":91,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"d_garrin","name":"Garrin","clan":"Dragon","melee":"Piercing","missile":"-","c":0.25,"b":0.5,"p":0.88,"e":1.5,"m":1.5,"skill":"-","gameType":88,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_swordsman","name":"Swordsman","clan":"Serpent","melee":"Cutting","missile":"-","c":0.5,"b":1,"p":0.75,"e":0.5,"m":1,"skill":"-","gameType":29,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_musketeer","name":"Musketeer","clan":"Serpent","melee":"Blunt","missile":"Explosive","c":0.5,"b":0.75,"p":0.75,"e":1,"m":1,"skill":"Piercing","gameType":23,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_crossbowman","name":"Crossbowman","clan":"Serpent","melee":"Piercing","missile":"Piercing","c":1,"b":0.5,"p":0.75,"e":1,"m":0.5,"skill":"-","gameType":21,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_fan_geisha","name":"Fan Geisha","clan":"Serpent","melee":"Cutting","missile":"-","c":1.2,"b":0.85,"p":0.75,"e":0.75,"m":0.5,"skill":"-","gameType":22,"meleePrimary":false,"healer":true,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_cannoneer","name":"Cannoneer","clan":"Serpent","melee":"Blunt","missile":"Blunt","c":1.25,"b":1.5,"p":0.88,"e":0.25,"m":0.5,"skill":"Explosive","gameType":20,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_raider","name":"Raider","clan":"Serpent","melee":"Blunt","missile":"Explosive","c":1.6,"b":0.25,"p":0.7,"e":0.75,"m":0.25,"skill":"Piercing","gameType":25,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_bandit","name":"Bandit","clan":"Serpent","melee":"Piercing","missile":"Piercing","c":1.1,"b":1.3,"p":1.1,"e":0.75,"m":1.1,"skill":"-","gameType":19,"meleePrimary":true,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_ronin","name":"Ronin","clan":"Serpent","melee":"Cutting","missile":"-","c":0.2,"b":0.8,"p":0.8,"e":1.6,"m":0.75,"skill":"Magical","gameType":26,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_necromancer","name":"Necromancer","clan":"Serpent","melee":"Blunt","missile":"-","c":0.25,"b":0.25,"p":0.88,"e":0.25,"m":1.5,"skill":"-","gameType":104,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_spirit_warrior","name":"Spirit Warrior","clan":"Serpent","melee":"Magic","missile":"-","c":0.25,"b":0.25,"p":0.75,"e":1.25,"m":1.25,"skill":"-","gameType":27,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_zombie","name":"Zombie","clan":"Serpent","melee":"Cutting","missile":"-","c":0.5,"b":0.5,"p":0.88,"e":1.25,"m":0.75,"skill":"-","gameType":83,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_enforcer","name":"Enforcer","clan":"Serpent","melee":"Blunt","missile":"-","c":0.6,"b":1.3,"p":0.8,"e":0.5,"m":1.25,"skill":"-","gameType":120,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_witch","name":"Witch","clan":"Serpent","melee":"Magic","missile":"Magic","c":1.5,"b":0.75,"p":0.88,"e":1.25,"m":0.25,"skill":"-","gameType":121,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_demoness","name":"Demoness","clan":"Serpent","melee":"Magic","missile":"-","c":1,"b":1,"p":1,"e":1,"m":1,"skill":"-","gameType":122,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_shinja","name":"Shinja","clan":"Serpent","melee":"Cutting","missile":"-","c":0.5,"b":0.5,"p":0.88,"e":1.5,"m":0.25,"skill":"-","gameType":107,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_utara","name":"Utara","clan":"Serpent","melee":"Piercing","missile":"-","c":1,"b":1,"p":1,"e":1,"m":0.25,"skill":"-","gameType":112,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_taro","name":"Taro","clan":"Serpent","melee":"Magic","missile":"-","c":1.25,"b":1.25,"p":0.75,"e":0.5,"m":0.25,"skill":"-","gameType":140,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_vetkin","name":"Vetkin","clan":"Serpent","melee":"Piercing","missile":"-","c":0.5,"b":1.5,"p":0.88,"e":0.25,"m":1.5,"skill":"-","gameType":113,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"s_budo","name":"Budo","clan":"Serpent","melee":"Blunt","missile":"-","c":1.5,"b":0.25,"p":0.88,"e":1.5,"m":0.5,"skill":"-","gameType":86,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_hurler","name":"Hurler","clan":"Wolf","melee":"Blunt","missile":"Blunt","c":1,"b":1,"p":0.75,"e":0.5,"m":0.5,"skill":"Explosive","gameType":48,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_brawler","name":"Brawler","clan":"Wolf","melee":"Cutting","missile":"-","c":0.75,"b":0.8,"p":0.85,"e":1.25,"m":1,"skill":"-","gameType":46,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_mauler","name":"Mauler","clan":"Wolf","melee":"Blunt","missile":"-","c":1.25,"b":0.9,"p":1,"e":1.25,"m":0.75,"skill":"-","gameType":49,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_pack_master","name":"Pack Master","clan":"Wolf","melee":"Blunt","missile":"-","c":0.65,"b":0.2,"p":0.78,"e":0.65,"m":1.4,"skill":"-","gameType":50,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_druidess","name":"Druidess","clan":"Wolf","melee":"Blunt","missile":"Magic","c":1,"b":1,"p":1,"e":1,"m":1,"skill":"-","gameType":47,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_ballistaman","name":"Ballistaman","clan":"Wolf","melee":"Piercing","missile":"Piercing","c":1.25,"b":0.25,"p":0.88,"e":1.5,"m":0.5,"skill":"-","gameType":44,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_pitch_slinger","name":"Pitch Slinger","clan":"Wolf","melee":"Explosive","missile":"Explosive","c":0.25,"b":1,"p":0.88,"e":1,"m":1.5,"skill":"-","gameType":52,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_sledger","name":"Sledger","clan":"Wolf","melee":"Blunt","missile":"-","c":0.5,"b":1.25,"p":0.88,"e":0.25,"m":1.5,"skill":"-","gameType":53,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_berserker","name":"Berserker","clan":"Wolf","melee":"Cutting","missile":"-","c":0.25,"b":1.5,"p":0.88,"e":0.25,"m":1.5,"skill":"-","gameType":45,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_werewolf","name":"Werewolf","clan":"Wolf","melee":"Piercing","missile":"-","c":0.5,"b":0.25,"p":0.75,"e":1.25,"m":1,"skill":"-","gameType":54,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_digger","name":"Digger","clan":"Wolf","melee":"Cutting","missile":"-","c":1.5,"b":1.5,"p":1,"e":0.5,"m":0.5,"skill":"-","gameType":126,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_dryad","name":"Dryad","clan":"Wolf","melee":"Magic","missile":"-","c":0.5,"b":0.66,"p":0.88,"e":1.25,"m":1.25,"skill":"-","gameType":127,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_grayback","name":"Grayback","clan":"Wolf","melee":"Piercing","missile":"-","c":0.5,"b":0.5,"p":0.88,"e":1.5,"m":1.5,"skill":"-","gameType":89,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_longtooth","name":"Longtooth","clan":"Wolf","melee":"Magic","missile":"Magic","c":0.5,"b":1.5,"p":1,"e":0.5,"m":1.5,"skill":"Piercing","gameType":103,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_gaihla","name":"Gaihla","clan":"Wolf","melee":"Cutting","missile":"-","c":1.5,"b":0.25,"p":0.88,"e":1.25,"m":0.25,"skill":"-","gameType":87,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_the_shale_lord","name":"The Shale Lord","clan":"Wolf","melee":"Blunt","missile":"-","c":0.25,"b":0.25,"p":1,"e":1.75,"m":1.5,"skill":"-","gameType":111,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_wildeye","name":"Wildeye","clan":"Wolf","melee":"Blunt","missile":"-","c":0.5,"b":1.25,"p":0.88,"e":0.25,"m":1.5,"skill":"-","gameType":142,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"w_spirit_wolf","name":"Spirit Wolf","clan":"Wolf","melee":"Piercing","missile":"-","c":0.5,"b":0.5,"p":0.88,"e":1.25,"m":1.25,"skill":"-","gameType":133,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_staff_adept","name":"Staff Adept","clan":"Lotus","melee":"Blunt","missile":"-","c":0.75,"b":0.5,"p":0.88,"e":1,"m":1.5,"skill":"-","gameType":41,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_blade_acolyte","name":"Blade Acolyte","clan":"Lotus","melee":"Cutting","missile":"-","c":0.75,"b":1.1,"p":1,"e":0.75,"m":1,"skill":"-","gameType":30,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_leaf_disciple","name":"Leaf Disciple","clan":"Lotus","melee":"Piercing","missile":"Piercing","c":1,"b":1,"p":0.75,"e":0.5,"m":0.5,"skill":"Piercing","gameType":38,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":true},
-  {"id":"l_channeler","name":"Channeler","clan":"Lotus","melee":"Piercing","missile":"-","c":1,"b":1,"p":1,"e":1,"m":1,"skill":"-","gameType":34,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_brother_sehk","name":"Brother Sehk","clan":"Lotus","melee":"Piercing","missile":"Piercing","c":1,"b":1,"p":1,"e":1,"m":1,"skill":"-","gameType":33,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_brother_lythis","name":"Brother Lythis","clan":"Lotus","melee":"Cutting","missile":"-","c":1,"b":1,"p":1,"e":1,"m":1,"skill":"-","gameType":31,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_brother_tausil","name":"Brother Tausil","clan":"Lotus","melee":"Blunt","missile":"-","c":1,"b":1,"p":1,"e":1,"m":1,"skill":"-","gameType":32,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_unclean_one","name":"Unclean One","clan":"Lotus","melee":"Blunt","missile":"Magic","c":1.7,"b":1.55,"p":0.7,"e":0.2,"m":0.4,"skill":"-","gameType":42,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_diseased_one","name":"Diseased One","clan":"Lotus","melee":"Magic","missile":"-","c":0.25,"b":0.5,"p":0.88,"e":1.5,"m":1.5,"skill":"-","gameType":35,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_infested_one","name":"Infested One","clan":"Lotus","melee":"Piercing","missile":"-","c":1.3,"b":0.35,"p":1,"e":0.85,"m":0.5,"skill":"-","gameType":37,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_warlock","name":"Warlock","clan":"Lotus","melee":"Magic","missile":"Explosive","c":1.5,"b":1.5,"p":0.88,"e":0.5,"m":0.25,"skill":"Magical","gameType":43,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_master_warlock","name":"Master Warlock","clan":"Lotus","melee":"Cutting","missile":"Explosive","c":0.25,"b":0.8,"p":0.75,"e":1.75,"m":1,"skill":"Magical","gameType":39,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_overseer","name":"Overseer","clan":"Lotus","melee":"Blunt","missile":"-","c":0.25,"b":1.25,"p":0.75,"e":1,"m":1,"skill":"-","gameType":124,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_reaper","name":"Reaper","clan":"Lotus","melee":"Cutting","missile":"-","c":0.75,"b":0.75,"p":0.88,"e":1.5,"m":0.25,"skill":"-","gameType":125,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_shambler","name":"Shambler","clan":"Lotus","melee":"Magic","missile":"-","c":0.75,"b":0.5,"p":1,"e":1.5,"m":1.5,"skill":"-","gameType":130,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_zymeth","name":"Zymeth","clan":"Lotus","melee":"Magic","missile":"Explosive","c":1.5,"b":0.5,"p":1,"e":1.5,"m":0.5,"skill":"-","gameType":114,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_yvaine","name":"Yvaine","clan":"Lotus","melee":"Magic","missile":"Piercing","c":1.5,"b":0.5,"p":0.88,"e":1.25,"m":0.25,"skill":"-","gameType":143,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_koril","name":"Koril","clan":"Lotus","melee":"Cutting","missile":"-","c":1,"b":1,"p":1,"e":1,"m":0.25,"skill":"-","gameType":102,"meleePrimary":false,"healer":false,"rangedImmune":true,"rangedImmuneExcept":["s_musketeer"],"skillMeleeOnly":false},
-  {"id":"l_issyl","name":"Issyl","clan":"Lotus","melee":"Magic","missile":"-","c":1.5,"b":1.5,"p":0.88,"e":0.25,"m":0.25,"skill":"-","gameType":90,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false},
-  {"id":"l_soban","name":"Soban","clan":"Lotus","melee":"Blunt","missile":"-","c":0.5,"b":1.5,"p":1,"e":0.5,"m":1.5,"skill":"-","gameType":109,"meleePrimary":false,"healer":false,"rangedImmune":false,"rangedImmuneExcept":[],"skillMeleeOnly":false}
-];
-BR_DATASETS.push({ key: "UPDATE211126_UNITS", label: "Update 21/11/2026", units: UPDATE211126_UNITS });
 /*BR_DATA_END*/
 </script>
 <script>
 const TRANSLATIONS = {
     en: {
-        title: "Battle Realms Lookup & Comparison Tool",
+        title: "Battle Realms Data Lookup",
         dragonBadge: "Dragon",
         serpentBadge: "Serpent",
         lotusBadge: "Lotus",
@@ -2785,7 +2739,7 @@ const TRANSLATIONS = {
         tabCompare: "⚔️ 1v1 Comparison",
         tabDbDiff: "🧾 Database Changes",
         lookupRules: "<strong>📖 How to Use Counter Lookup:</strong><br>• <strong>Target Selection:</strong> Select a target unit to inspect its armor multipliers and damage types. Counter units are grouped into Tier 1, 2, and 3 tabs by effectiveness. Click each available tab to view the full unit list.<br>• <strong>Safe & Dominant Counters (Tier 1):</strong> Deals high damage (≥125%) to the target while taking equal or lower in return (Deals ≥ Takes).<br>• <strong>Effective Counters (Tier 2):</strong> Deals standard damage (100%) to the target while taking equal or lower in return.<br>• <strong>High-Risk Counters (Tier 3):</strong> Deals effective damage (≥100%) to the target while taking heavier damage in return (Deals < Takes).",
-        dbDiffRules: "<strong>📖 How to Use Database Changes:</strong><br>• <strong>Load files:</strong> Choose the OLD and the NEW game database (.xlsx), then click Compare. Every sheet is compared. The optional rules file adds readable names next to numeric codes and marks player-relevant sheets.<br>• <strong>Matching:</strong> Rows are matched by their first column (usually Type); Enum_* sheets are matched by Description. Differences are cell value changes, added / removed rows, added / removed columns and added / removed sheets.<br>• <strong>Filters:</strong> Use the Quick Filters bar to narrow the list by sheet, change type, field, keyword, numeric change size or direction. Open the summary panel, then click a sheet row to filter instantly. Results can be exported to CSV.",
+        dbDiffRules: "<strong>📖 How to Use Database Changes:</strong><br>• <strong>Load files:</strong> Choose the OLD and the NEW game database (.xlsx), then click Compare. Every sheet is compared. The optional rules file adds readable names next to numeric codes and marks player-relevant sheets.<br>• <strong>Matching:</strong> Rows are matched by their first column (usually Type); Enum_* sheets are matched by Description. Differences are cell value changes, added / removed rows, added / removed columns and added / removed sheets.<br>• <strong>Filters:</strong> Use the Quick Filters bar to narrow the list by sheet, change type, field, keyword, numeric change size or direction. In the overview panel, click any filter chip or sheet row (in the summary by sheet) to filter instantly. Results can be exported to CSV.",
         weaknessRules: "<strong>📖 How to Use Resistance Filter:</strong><br>• <strong>Resistance Category:</strong> Choose between Weak Resistance (units taking ≥ 100% damage, sorted high → low) or Strong Resistance (units taking < 100% damage, sorted low → high).<br>• <strong>Damage & Unit Type:</strong> Select an attack damage type and filter by melee or missile units.<br>• <strong>Custom Sort:</strong> Click the sort button anytime to reverse the order.",
         resistanceCategoryLabel: "1. Resistance Category:",
         weaknessDmgLabel: "2. Damage Type:",
@@ -2854,14 +2808,14 @@ const TRANSLATIONS = {
         magical: "Magical",
         counterTooltipTwoWay: "{attacker} ({atkMode}) deals {deals}% {atkDmg} damage to {target}. Target counters with: Primary ({primTakes}% {primDmg}) and Skill ({skillTakes}% {skillDmg}).",
         counterTooltipOneWay: "{attacker} ({atkMode}) deals {deals}% {atkDmg} damage to {target}, while taking {takes}% {targetDmg} ({targetSource}) in return.",
-        lastUpdate: "Last update:",
+        lastUpdate: "BRDL v1.0.7 | Last update:",
         korilImmunityNote: " (Passive immunity to ranged attacks, except Musketeer)",
         rangedImmuneNote: "Passive immunity to ranged attacks",
         rangedImmuneExcept: ", except ",
         primShort: "Prim",
         skillShort: "Skill",
         leafDiscipleSkillNote: " (Skill is only active in melee combat)",
-        stickyTitle: "⚙️ Quick Filters",
+        stickyTitle: "Quick Filters",
         pillCounter: "🔍 Counter",
         pillResistance: "🛡️ Resistance",
         pillCompare: "⚔️ 1v1",
@@ -2871,8 +2825,6 @@ const TRANSLATIONS = {
         backToTop: "Back to top",
         resetBtn: "🔄 Reset",
         resetTip: "Reset filters to default",
-        guideHideTip: "Hide the guide on all tabs",
-        guideShowTip: "Show the guide on all tabs",
         closeLbl: "Close",
         pageTitle: "Unit Counter & 1v1 Comparison - Battle Realms (Zen Edition)",
         themeToLight: "☀️ Light",
@@ -2880,10 +2832,19 @@ const TRANSLATIONS = {
         themeToLightTip: "Switch to light theme",
         themeToDarkTip: "Switch to dark theme",
         menuLabel: "Menu",
-        menuTip: "All tabs"
+        menuTip: "All tabs",
+        noneOption: "-- None --",
+        settingsTip: "Settings",
+        stgReset: "Restore defaults",
+        stgAutoOpen: "Auto-open Quick Filters",
+        stgHideHelp: "Hide instructions",
+        pinTip: "Pin: keep Quick Filters open",
+        unpinTip: "Unpin Quick Filters",
+        hintPinned: "Pinned: stays open",
+        clearTip: "Clear"
     },
     vi: {
-        title: "Công Cụ Tra Cứu & So Sánh Battle Realms",
+        title: "Tra Cứu Dữ Liệu Battle Realms",
         dragonBadge: "Rồng",
         serpentBadge: "Rắn",
         lotusBadge: "Sen",
@@ -2898,7 +2859,7 @@ const TRANSLATIONS = {
         tabCompare: "⚔️ So Sánh 1v1",
         tabDbDiff: "🧾 So Sánh Database",
         lookupRules: "<strong>📖 Hướng dẫn Tra cứu Khắc chế:</strong><br>• <strong>Lựa chọn Mục tiêu:</strong> Chọn một đơn vị mục tiêu để xem hệ số giáp và loại sát thương của đơn vị đó. Các đơn vị khắc chế được nhóm thành các thẻ Tier 1, 2 và 3 theo mức độ hiệu quả. Nhấp vào từng thẻ khả dụng để xem danh sách đơn vị đầy đủ.<br>• <strong>Khắc chế An toàn & Áp đảo (Tier 1):</strong> Gây sát thương cao (≥125%) lên mục tiêu trong khi nhận lại thấp hơn hoặc bằng (Gây ≥ Nhận).<br>• <strong>Khắc chế Hiệu quả (Tier 2):</strong> Gây sát thương chuẩn (100%) lên mục tiêu trong khi nhận lại thấp hơn hoặc bằng.<br>• <strong>Khắc chế Rủi ro cao (Tier 3):</strong> Gây sát thương hiệu quả (≥100%) lên mục tiêu trong khi chịu tổn thương nặng hơn ở chiều ngược lại (Gây < Nhận).",
-        dbDiffRules: "<strong>📖 Hướng dẫn So sánh Database:</strong><br>• <strong>Nạp file:</strong> Chọn file database game CŨ và MỚI (.xlsx) rồi bấm So sánh. Mọi sheet đều được so sánh. File quy tắc (tùy chọn) giúp hiện tên dễ đọc cạnh mã số và đánh dấu các sheet quan trọng với người chơi.<br>• <strong>Cách ghép:</strong> Hàng được ghép theo cột đầu tiên (thường là Type); sheet Enum_* ghép theo Description. Khác biệt gồm: đổi giá trị ô, thêm / bỏ hàng, thêm / bỏ cột và thêm / bỏ sheet.<br>• <strong>Bộ lọc:</strong> Dùng thanh Bộ Lọc Nhanh để thu hẹp danh sách theo sheet, loại thay đổi, trường, từ khóa, mức lệch số hoặc chiều thay đổi. Mở thẻ tóm tắt, sau đó nhấp vào một hàng trong trang tính để lọc ngay. Có thể xuất kết quả ra CSV.",
+        dbDiffRules: "<strong>📖 Hướng dẫn So sánh Database:</strong><br>• <strong>Nạp file:</strong> Chọn file database game CŨ và MỚI (.xlsx) rồi bấm So sánh. Mọi sheet đều được so sánh. File quy tắc (tùy chọn) giúp hiện tên dễ đọc cạnh mã số và đánh dấu các sheet quan trọng với người chơi.<br>• <strong>Cách ghép:</strong> Hàng được ghép theo cột đầu tiên (thường là Type); sheet Enum_* ghép theo Description. Khác biệt gồm: đổi giá trị ô, thêm / bỏ hàng, thêm / bỏ cột và thêm / bỏ sheet.<br>• <strong>Bộ lọc:</strong> Dùng thanh Bộ Lọc Nhanh để thu hẹp danh sách theo sheet, loại thay đổi, trường, từ khóa, mức lệch số hoặc chiều thay đổi. Trong bảng tổng quan, nhấp vào chip lọc bất kỳ hoặc dòng sheet (trong tóm tắt theo sheet) để lọc ngay. Có thể xuất kết quả ra CSV.",
         weaknessRules: "<strong>📖 Hướng dẫn sử dụng Bộ lọc Kháng:</strong><br>• <strong>Danh mục Kháng:</strong> Chọn giữa Kháng yếu (các đơn vị nhận ≥ 100% sát thương, xếp từ cao → thấp) hoặc Kháng mạnh (các đơn vị nhận < 100% sát thương, xếp từ thấp → cao).<br>• <strong>Loại Sát thương & Đơn vị:</strong> Chọn loại sát thương và lọc theo đơn vị cận chiến hoặc tầm xa.<br>• <strong>Sắp xếp Tùy chỉnh:</strong> Nhấp vào nút sắp xếp để đảo ngược thứ tự tùy ý.",
         resistanceCategoryLabel: "1. Danh mục Kháng:",
         weaknessDmgLabel: "2. Loại Sát Thương:",
@@ -2967,14 +2928,14 @@ const TRANSLATIONS = {
         magical: "Phép",
         counterTooltipTwoWay: "{attacker} ({atkMode}) gây {deals}% sát thương {atkDmg} lên {target}. Mục tiêu phản công bằng: Đòn chính ({primTakes}% {primDmg}) và Kỹ năng ({skillTakes}% {skillDmg}).",
         counterTooltipOneWay: "{attacker} ({atkMode}) gây {deals}% sát thương {atkDmg} lên {target}, nhưng cũng nhận lại {takes}% sát thương {targetDmg} ({targetSource}) từ mục tiêu.",
-        lastUpdate: "Cập nhật lần cuối:",
+        lastUpdate: "BRDL v1.0.7 | Cập nhật lần cuối:",
         korilImmunityNote: " (Nội tại miễn nhiễm đòn đánh xa, ngoại trừ Xạ thủ Musketeer)",
         rangedImmuneNote: "Nội tại miễn nhiễm đòn đánh xa",
         rangedImmuneExcept: ", ngoại trừ ",
         primShort: "Chính",
         skillShort: "Kỹ",
         leafDiscipleSkillNote: " (Kỹ năng chỉ hiệu lực khi cận chiến)",
-        stickyTitle: "⚙️ Bộ Lọc Nhanh",
+        stickyTitle: "Bộ Lọc Nhanh",
         pillCounter: "🔍 Khắc chế",
         pillResistance: "🛡️ Kháng",
         pillCompare: "⚔️ 1v1",
@@ -2984,8 +2945,6 @@ const TRANSLATIONS = {
         backToTop: "Trở về đầu trang",
         resetBtn: "🔄 Mặc định",
         resetTip: "Đặt lại bộ lọc về mặc định",
-        guideHideTip: "Ẩn phần hướng dẫn của tất cả các tab",
-        guideShowTip: "Hiện phần hướng dẫn của tất cả các tab",
         closeLbl: "Đóng",
         pageTitle: "Tra cứu khắc chế & So sánh 1v1 - Battle Realms (Bản Zen)",
         themeToLight: "☀️ Sáng",
@@ -2993,7 +2952,16 @@ const TRANSLATIONS = {
         themeToLightTip: "Chuyển sang giao diện Sáng",
         themeToDarkTip: "Chuyển sang giao diện Tối",
         menuLabel: "Menu",
-        menuTip: "Tất cả các tab"
+        menuTip: "Tất cả các tab",
+        noneOption: "-- Không có --",
+        settingsTip: "Cài đặt",
+        stgReset: "Đặt lại mặc định",
+        stgAutoOpen: "Tự mở Bộ Lọc Nhanh",
+        stgHideHelp: "Ẩn hướng dẫn",
+        pinTip: "Ghim: giữ thanh Bộ Lọc Nhanh luôn mở",
+        unpinTip: "Bỏ ghim thanh Bộ Lọc Nhanh",
+        hintPinned: "Đang ghim: luôn mở",
+        clearTip: "Xóa nội dung"
     }
 };
 
@@ -3025,7 +2993,6 @@ function toggleTheme() {
 }
 
 let activeTabId = 'tabLookup';
-let guideHidden = false; // true = ẩn hộp hướng dẫn của mọi tab (nút 📖 trên Sticky bar; không lưu qua lần tải lại)
 
 // ===== MENU + CỤM TAB GẦN ĐÂY =====
 // Thêm tab mới: chỉ cần thêm 1 dòng vào TAB_REGISTRY (+ khối nội dung, bộ lọc, hộp hướng dẫn và chuỗi dịch tương ứng).
@@ -3044,6 +3011,9 @@ let isStickyCollapsed = true; // Mặc định thu gọn khi mới tải trang
 let lastScrollY = window.scrollY;
 let isMainTabNavVisible = true;
 let isBarPinned = true;
+let settingsAutoOpen = true; // cài đặt: tự mở Quick Filters khi chuyển tab (không áp dụng cho tab Database Changes)
+let settingsHideHelp = false; // cài đặt: ẩn hộp hướng dẫn của mọi tab
+let stickyHoldOpen = false; // nút ghim: giữ thanh sticky luôn mở (không lưu qua lần tải lại)
 let ignoreScrollCollapseUntil = 0; // đến thời điểm này (ms) thì bỏ qua việc tự thu gọn thanh sticky / đóng dropdown do cuộn trang
 
 // ===== Ô LỌC DROPDOWN CHECKBOX (v6.9.0) =====
@@ -3054,12 +3024,13 @@ let msOpenId = null;
 let msPanelEl = null;
 let msGlobalsReady = false;
 
-function msInit(id, allLabelFn) {
+// opts.defaultAll: mặc định tick HẾT (hết = tất cả, không tick = Không có); opts.noneLabel: hàm trả nhãn khi không tick gì.
+function msInit(id, allLabelFn, opts) {
     const host = document.getElementById(id);
     if (!host || MSEL[id]) return;
     host.classList.add('msel');
     host.innerHTML = '<button type="button" class="msel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="msel-text"></span><span class="msel-count" hidden></span><span class="msel-caret" aria-hidden="true">▾</span></button>';
-    const st = { host, btn: host.querySelector('.msel-btn'), opts: [], values: new Set(), allLabel: allLabelFn };
+    const st = { host, btn: host.querySelector('.msel-btn'), opts: [], values: new Set(), allLabel: allLabelFn, defaultAll: !!(opts && opts.defaultAll), noneLabel: (opts && opts.noneLabel) || allLabelFn };
     MSEL[id] = st;
     st.btn.addEventListener('click', e => { e.stopPropagation(); msToggle(id); });
     msRender(id);
@@ -3076,13 +3047,16 @@ function msRender(id) {
     const st = MSEL[id];
     if (!st) return;
     const sel = st.opts.filter(o => st.values.has(o[0]));
-    const txt = sel.length ? sel.map(o => o[1]).join(', ') : st.allLabel();
+    const allOn = st.defaultAll && st.opts.length > 0 && sel.length === st.opts.length; // trạng thái mặc định của ô defaultAll
+    const txt = st.defaultAll
+        ? ((allOn || !st.opts.length) ? st.allLabel() : (sel.length ? sel.map(o => o[1]).join(', ') : st.noneLabel()))
+        : (sel.length ? sel.map(o => o[1]).join(', ') : st.allLabel());
     st.btn.querySelector('.msel-text').textContent = txt;
     st.btn.title = txt;
     const c = st.btn.querySelector('.msel-count');
-    c.hidden = !sel.length;
+    c.hidden = !sel.length || allOn;
     c.textContent = sel.length;
-    st.host.classList.toggle('has-sel', sel.length > 0);
+    st.host.classList.toggle('has-sel', st.defaultAll ? (st.opts.length > 0 && !allOn) : sel.length > 0);
     if (msOpenId === id) msSyncPanel();
     if (typeof updateFilterStates === 'function') updateFilterStates();
 }
@@ -3128,7 +3102,8 @@ function msEnsurePanel() {
         const b = e.target.closest ? e.target.closest('.msel-clear') : null;
         if (b && msOpenId) {
             const st = MSEL[msOpenId];
-            st.values.clear();
+            if (st.defaultAll && st.values.size === 0) st.values = new Set(st.opts.map(o => o[0])); // đang None: nút là "Tick all"
+            else st.values.clear();
             suppressScrollCollapse();
             msRender(msOpenId);
             msFire(st.host);
@@ -3141,14 +3116,22 @@ function msEnsurePanel() {
 
 function msBuildPanel(id) {
     const st = MSEL[id], p = msEnsurePanel();
-    p.innerHTML = '<button type="button" class="msel-clear">' + escHtml(L('Clear all ticks (= All)', 'Bỏ chọn hết (= Tất cả)')) + '</button>' +
+    p.innerHTML = '<button type="button" class="msel-clear"></button>' +
         st.opts.map(o => '<label class="msel-opt"><input type="checkbox" value="' + escHtml(o[0]) + '"><span>' + escHtml(o[1]) + '</span></label>').join('');
     msSyncPanel();
+}
+
+// Nút đầu panel: ô thường = "Clear all ticks (= All)"; ô defaultAll = "Clear all ticks (= None)", và khi đã bỏ tick hết thì đổi thành "Tick all (= All)"
+function msClearBtnText(st) {
+    if (!st.defaultAll) return L('Clear all ticks (= All)', 'Bỏ chọn hết (= Tất cả)');
+    return st.values.size === 0 ? L('Tick all (= All)', 'Tick hết (= Tất cả)') : L('Clear all ticks (= None)', 'Bỏ chọn hết (= Không có)');
 }
 
 function msSyncPanel() {
     if (!msPanelEl || !msOpenId) return;
     const st = MSEL[msOpenId];
+    const cb0 = msPanelEl.querySelector('.msel-clear');
+    if (cb0) cb0.textContent = msClearBtnText(st);
     msPanelEl.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = st.values.has(cb.value); });
 }
 
@@ -3202,13 +3185,21 @@ function msToggle(id) {
 // Đánh dấu ô đang có giá trị chọn (kể cả giá trị mặc định) + cập nhật badge tổng số điều kiện trên Sticky bar.
 // Quy ước đếm: dropdown checkbox = số mục đã tick; dropdown thường = 1 nếu khác "ALL"/"DEFAULT" (kể cả giá trị mặc định như "Kháng yếu");
 // ô nhập chữ/số = 1 nếu có nội dung; nút sắp xếp không tính.
+// Số điều kiện của 1 ô dropdown checkbox. Ô defaultAll: tick hết = mặc định (0 điều kiện); không tick gì (= Không có) tính 1 điều kiện.
+function msCount(id) {
+    const st = MSEL[id], len = msGet(id).length;
+    if (!st || !st.defaultAll) return len;
+    return len === st.opts.length ? 0 : Math.max(len, 1);
+}
+
 function updateFilterStates() {
+    if (typeof refreshClearButtons === 'function') refreshClearButtons();
     let total = 0;
     document.querySelectorAll('.tab-filter-group').forEach(grp => {
         const on = grp.getAttribute('data-tab') === activeTabId;
         grp.querySelectorAll('.select-group').forEach(g => {
             let n = 0;
-            g.querySelectorAll('.msel').forEach(m => { n += msGet(m.id).length; });
+            g.querySelectorAll('.msel').forEach(m => { n += msCount(m.id); });
             g.querySelectorAll('select').forEach(s => {
                 const has = !!s.value && s.value !== 'ALL' && s.value !== 'DEFAULT';
                 s.classList.toggle('has-val', has);
@@ -3248,13 +3239,14 @@ function initMultiSelects() {
     msInit('stickyClanSelect', () => T().allClans);
     msInit('stickyUnitSelect', () => T().allUnits);
     msInit('stickyCounterTypeSelect', () => T().allAttackTypes);
-    msInit('stickyDisplayClanSelect', () => T().allClans);
+    msInit('stickyDisplayClanSelect', () => T().allClans, { defaultAll: true, noneLabel: () => T().noneOption });
     msInit('stickyWeaknessDmgSelect', () => T().allDamageTypes);
     msInit('ddFSheet', () => L('-- All sheets --', '-- Tất cả sheet --'));
     msInit('ddFField', () => L('-- All fields --', '-- Tất cả trường --'));
     msInit('ddFType', () => L('-- All types --', '-- Tất cả loại --'));
     msInit('ddFSearchCols', () => L('All columns', 'Tất cả cột'));
     refreshStaticMsels();
+    msSet('stickyDisplayClanSelect', CLANS, true); // mặc định: tick cả 4 tộc
     if (msGlobalsReady) return;
     msGlobalsReady = true;
     document.addEventListener('click', e => {
@@ -3271,11 +3263,19 @@ function updateStickyBarUI() {
     const hint = document.getElementById('stickyHintText');
     const t = TRANSLATIONS[currentLang];
 
-    const hintText = isStickyCollapsed ? t.hintCollapsed : t.hintExpanded;
+    const hintText = isStickyCollapsed ? t.hintCollapsed : (stickyHoldOpen ? t.hintPinned : t.hintExpanded);
     if (hint && hint.textContent !== hintText) hint.textContent = hintText;
 
     bar.classList.toggle('hide-sticky-pills', isMainTabNavVisible);
     bar.classList.toggle('is-pinned', isBarPinned);
+    const pinBtn = document.getElementById('stickyPinBtn');
+    if (pinBtn) {
+        pinBtn.classList.toggle('active', stickyHoldOpen);
+        pinBtn.setAttribute('aria-pressed', String(stickyHoldOpen));
+        const pinTip = stickyHoldOpen ? t.unpinTip : t.pinTip;
+        pinBtn.title = pinTip;
+        pinBtn.setAttribute('aria-label', pinTip);
+    }
 
     const pillsHidden = bar.classList.contains('hide-sticky-pills');
     if (pillsHidden !== lastPillsHidden) {
@@ -3286,6 +3286,7 @@ function updateStickyBarUI() {
     if (isStickyCollapsed) {
         body.classList.add('collapsed');
         bar.classList.add('is-collapsed');
+        if (typeof closeSettingsMenu === 'function') closeSettingsMenu();
     } else {
         body.classList.remove('collapsed');
         bar.classList.remove('is-collapsed');
@@ -3300,6 +3301,7 @@ function syncWrapperPlaceholderHeight() {
 
 function setStickyCollapsed(collapsed) {
     if (isStickyCollapsed === collapsed) return;
+    if (collapsed && stickyHoldOpen) return; // đang ghim: không tự thu gọn
     isStickyCollapsed = collapsed;
     if (collapsed && typeof msClose === 'function') msClose();
     updateStickyBarUI();
@@ -3454,13 +3456,13 @@ function setLanguage(lang) {
     const bttTooltip = document.getElementById('bttTooltip');
     if (bttTooltip) { bttTooltip.textContent = t.backToTop; }
     const resetBtnEl = document.getElementById('stickyResetBtn');
-    if (resetBtnEl) { resetBtnEl.textContent = t.resetBtn; resetBtnEl.setAttribute('data-tip', t.resetTip); resetBtnEl.setAttribute('aria-label', t.resetTip); }
-    updateGuideBtn();
+    if (resetBtnEl) { resetBtnEl.textContent = t.resetBtn; resetBtnEl.title = t.resetTip; }
     const dmCloseEl = document.getElementById('dmClose');
     if (dmCloseEl) dmCloseEl.setAttribute('aria-label', t.closeLbl);
     document.title = t.pageTitle;
     document.documentElement.lang = lang;
     updateThemeBtn();
+    if (typeof renderSettingsTexts === 'function') renderSettingsTexts();
     updateStickyBarUI();
 
     const labelMap = {
@@ -3521,7 +3523,7 @@ function setLanguage(lang) {
     
     const footerDiv = document.querySelector('footer div:first-child');
     if (footerDiv) {
-        footerDiv.textContent = `${t.lastUpdate} 18/11/2026`;
+        footerDiv.textContent = `${t.lastUpdate} 21/11/2026`;
     }
     
     populateLookupUnits();
@@ -3533,6 +3535,93 @@ function setLanguage(lang) {
 
 
 // Quy tắc cũ (dành cho mảng RAW_UNITS chưa có cờ). Mảng UPDATE... mang cờ riêng lấy từ file quy tắc Excel.
+// ===== MENU CÀI ĐẶT (bánh răng), NÚT GHIM THANH STICKY, NÚT XÓA Ô NHẬP (v1.0.4) =====
+// Cài đặt lưu ở localStorage 'brSettings' = {autoOpen, hideHelp}. Ghim (stickyHoldOpen) không lưu qua lần tải lại.
+// Biến trạng thái khai báo ở js_20; setStickyCollapsed (js_30) từ chối thu gọn khi đang ghim.
+const SETTINGS_STORE_KEY = 'brSettings';
+
+function stgEl(id) { return document.getElementById(id); }
+
+function loadSettings() {
+    try {
+        const o = JSON.parse(localStorage.getItem(SETTINGS_STORE_KEY) || '{}') || {};
+        settingsAutoOpen = o.autoOpen !== false;
+        settingsHideHelp = o.hideHelp === true;
+    } catch (e) { /* localStorage không khả dụng: dùng mặc định */ }
+}
+function saveSettings() {
+    try { localStorage.setItem(SETTINGS_STORE_KEY, JSON.stringify({ autoOpen: settingsAutoOpen, hideHelp: settingsHideHelp })); } catch (e) {}
+}
+function applySettings() {
+    document.body.classList.toggle('hide-help', settingsHideHelp);
+    const a = stgEl('stgAutoOpen'), h = stgEl('stgHideHelp');
+    if (a) a.checked = settingsAutoOpen;
+    if (h) h.checked = settingsHideHelp;
+}
+
+function closeSettingsMenu() {
+    const m = stgEl('stickySettingsMenu'), g = stgEl('stickyGearBtn');
+    if (m) m.classList.remove('open');
+    if (g) g.setAttribute('aria-expanded', 'false');
+}
+function toggleSettingsMenu() {
+    if (isStickyCollapsed) return; // chỉ mở được khi thanh sticky đang mở
+    const m = stgEl('stickySettingsMenu'), g = stgEl('stickyGearBtn');
+    if (!m || !g) return;
+    const willOpen = !m.classList.contains('open');
+    closeAllTabMenus(); // đóng menu tab + dropdown checkbox (và chính menu này)
+    if (willOpen) { m.classList.add('open'); g.setAttribute('aria-expanded', 'true'); }
+}
+
+// Hiện nút xóa chỉ khi ô nhập có nội dung (gọi từ updateFilterStates)
+function refreshClearButtons() {
+    document.querySelectorAll('.input-clear-btn').forEach(b => {
+        const i = document.getElementById(b.getAttribute('data-clear-for'));
+        b.hidden = !(i && (i.value !== '' || (i.validity && i.validity.badInput))); // ô số: chữ không hợp lệ (vd 'e') có value '' nhưng vẫn đang hiện chữ
+    });
+}
+
+function renderSettingsTexts() {
+    const t = TRANSLATIONS[currentLang];
+    const set = (id, txt) => { const e = stgEl(id); if (e) e.textContent = txt; };
+    set('stgReset', '↺ ' + t.stgReset);
+    set('stgAutoOpenTxt', t.stgAutoOpen);
+    set('stgHideHelpTxt', t.stgHideHelp);
+    const g = stgEl('stickyGearBtn');
+    if (g) { g.title = t.settingsTip; g.setAttribute('aria-label', t.settingsTip); }
+    document.querySelectorAll('.input-clear-btn').forEach(b => { b.title = t.clearTip; b.setAttribute('aria-label', t.clearTip); });
+}
+
+function initSettingsMenu() {
+    loadSettings();
+    applySettings();
+    renderSettingsTexts();
+    stgEl('stickyGearBtn').addEventListener('click', () => { if (!isStickyCollapsed) toggleSettingsMenu(); }); // đang thu gọn: để handler của thanh mở thanh ra
+    stgEl('stgAutoOpen').addEventListener('change', e => { settingsAutoOpen = e.target.checked; saveSettings(); });
+    stgEl('stgHideHelp').addEventListener('change', e => {
+        settingsHideHelp = e.target.checked;
+        suppressScrollCollapse(1200); // ẩn/hiện hộp hướng dẫn làm trang co giãn, trình duyệt có thể bù cuộn
+        applySettings(); saveSettings();
+    });
+    stgEl('stgReset').addEventListener('click', () => {
+        settingsAutoOpen = true; settingsHideHelp = false;
+        suppressScrollCollapse(1200);
+        applySettings(); saveSettings();
+    });
+    stgEl('stickyPinBtn').addEventListener('click', () => {
+        stickyHoldOpen = !stickyHoldOpen;
+        updateStickyBarUI();
+    });
+    stickyBarEl.addEventListener('click', e => {
+        const b = e.target.closest ? e.target.closest('.input-clear-btn') : null;
+        if (!b) return;
+        const i = document.getElementById(b.getAttribute('data-clear-for'));
+        if (!i) return;
+        i.value = '';
+        i.dispatchEvent(new Event('input', { bubbles: true })); // chạy lại lọc (có debounce) + cập nhật badge/nút xóa
+        i.focus({ preventScroll: true });
+    });
+}
 const LEGACY_RULES = {
     meleePrimary: ['d_dragon_warrior', 'd_kabuki', 'd_samurai', 's_bandit'],
     healer: ['d_geisha', 's_fan_geisha'],
@@ -3630,13 +3719,16 @@ function switchTab(tabId, scrollToTop = true) {
     activeTabId = tabId;
     touchRecentTab(tabId);
     ignoreScrollCollapseUntil = Date.now() + 650;
-    setStickyCollapsed(false);
+    // Tự mở Quick Filters khi đổi tab (theo cài đặt). Ngoại lệ tab Database Changes: không mở, và nếu thanh đang mở thì tự đóng
+    // (đang ghim thì giữ mở: setStickyCollapsed từ chối thu gọn).
+    if (tabId === 'tabDbDiff') { if (tabId !== prevTabId) setStickyCollapsed(true); }
+    else if (settingsAutoOpen) setStickyCollapsed(false);
     document.querySelectorAll('.tab-content').forEach(el => el.classList.toggle('active', el.id === tabId));
     document.querySelectorAll('.tab-filter-group').forEach(g => {
         g.style.display = (g.getAttribute('data-tab') === tabId) ? 'block' : 'none';
     });
     document.querySelectorAll('.tab-rule-box').forEach(r => {
-        r.style.display = (!guideHidden && r.id === def.ruleId) ? 'block' : 'none';
+        r.style.display = (r.id === def.ruleId) ? 'block' : 'none';
     });
     if (def.onShow) def.onShow();
     closeAllTabMenus();
@@ -3675,6 +3767,7 @@ function closeAllTabMenus(keepSelect) {
         c.menuBtn.setAttribute('aria-expanded', 'false');
     });
     if (!keepSelect && typeof msClose === 'function') msClose();
+    if (!keepSelect && typeof closeSettingsMenu === 'function') closeSettingsMenu();
 }
 
 function positionTabMenu(c) {
@@ -3845,7 +3938,7 @@ function initTabClusters() {
     window.addEventListener('resize', queueLayout, { passive: true });
 
     document.addEventListener('click', (e) => {
-        if (!e.target.closest || (!e.target.closest('.tab-menu-wrap') && !e.target.closest('.msel-panel'))) closeAllTabMenus();
+        if (!e.target.closest || (!e.target.closest('.tab-menu-wrap') && !e.target.closest('.msel-panel') && !e.target.closest('.sticky-title-group'))) closeAllTabMenus();
     });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeAllTabMenus();
@@ -4208,7 +4301,8 @@ function renderResults() {
 
     const fragment = document.createDocumentFragment();
     targetUnits.forEach(unit => {
-        const tiers = getTwoWayCountersForUnit(unit);
+        const showAnalysis = msGet('stickyDisplayClanSelect').length > 0; // không tick tộc nào (= Không có): ẩn vùng Analysis Results
+        const tiers = showAnalysis ? getTwoWayCountersForUnit(unit) : [];
         const card = document.createElement('div');
         card.className = 'target-card';
 
@@ -4264,14 +4358,16 @@ function renderResults() {
                 </tr>
             </table>
 
-            <h4 style="margin: 15px 0 10px 0; color: var(--accent-color);">
+            ${showAnalysis ? `<h4 style="margin: 15px 0 10px 0; color: var(--accent-color);">
                 ${t.combatExchangeTitle}
-            </h4>
+            </h4>` : ''}
         `;
 
         const isSingleClanDisplay = msGet('stickyDisplayClanSelect').length === 1;
 
-        if (tiers.length > 0) {
+        if (!showAnalysis) {
+            // không hiển thị phần phân tích
+        } else if (tiers.length > 0) {
             if (isSingleClanDisplay) {
                 html += `<div class="single-clan-tiers-grid cols-${tiers.length}">`;
                 tiers.forEach(tier => {
@@ -4920,6 +5016,7 @@ function resetDbDiffFilters() {
     ['ddFSheet', 'ddFField', 'ddFType', 'ddFSearchCols'].forEach(id => msSet(id, [], true));
     setv('ddFSort', 'DEFAULT'); setv('ddFKeyword', ''); setv('ddFMinPct', '');
     ddOnFilter();
+    updateFilterStates();
 }
 
 function initDbDiff() {
@@ -4959,31 +5056,6 @@ function initDbDiff() {
     renderDbDiff();
 }
 let lookupSortPriority = 'defense';
-
-// Nút 📖 trên Sticky bar: ẩn/hiện hộp hướng dẫn của TẤT CẢ các tab (hộp của tab đang mở theo TAB_REGISTRY.ruleId)
-function updateGuideBtn() {
-    const btn = document.getElementById('stickyGuideBtn');
-    if (!btn) return;
-    const t = TRANSLATIONS[currentLang];
-    const tip = guideHidden ? t.guideShowTip : t.guideHideTip;
-    btn.setAttribute('data-tip', tip);
-    btn.setAttribute('aria-label', tip);
-    btn.setAttribute('aria-pressed', guideHidden ? 'true' : 'false');
-    btn.classList.toggle('is-off', guideHidden);
-}
-
-function applyGuideVisibility() {
-    const def = TAB_REGISTRY.find(d => d.id === activeTabId);
-    document.querySelectorAll('.tab-rule-box').forEach(r => {
-        r.style.display = (!guideHidden && def && r.id === def.ruleId) ? 'block' : 'none';
-    });
-    updateGuideBtn();
-}
-
-function toggleGuideVisibility() {
-    guideHidden = !guideHidden;
-    applyGuideVisibility();
-}
 
 function updateLookupSortBtnLabel() {
     const btn = document.getElementById('stickyLookupSortBtn');
@@ -5185,7 +5257,7 @@ function resetCurrentTabFilters() {
         populateLookupUnits();
         msSet('stickyUnitSelect', [], true);
         msSet('stickyCounterTypeSelect', [], true);
-        msSet('stickyDisplayClanSelect', [], true);
+        msSet('stickyDisplayClanSelect', CLANS, true); // mặc định: tick cả 4 tộc
         lookupSortPriority = 'defense';
         updateLookupSortBtnLabel();
         renderResults();
@@ -5496,8 +5568,8 @@ function bootApp() {
     pickInitialDataset();
     initMultiSelects();
     initTabClusters();
+    initSettingsMenu();
     updateThemeBtn();
-    updateGuideBtn();
     updateStickyBarUI();
     requestAnimationFrame(syncWrapperPlaceholderHeight);
     updateLookupSortBtnLabel();
@@ -5512,7 +5584,7 @@ function bootApp() {
 </script>
 
 <footer style="text-align: center; color: var(--text-sub); margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--border-1); font-size: 0.85em;">
-    <div>Last update: 18/11/2026</div>
+    <div>BRDL v1.0.7 | Last update: 21/11/2026</div>
     <div style="margin-top: 5px; color: var(--accent-color); font-weight: bold;">@phicongd93</div>
 </footer>
 
@@ -5544,7 +5616,7 @@ function bootApp() {
                     <div class="dm-title" id="dmModeTitle">Save the new dataset:</div>
                     <label class="dm-radio"><input type="radio" name="dmMode" value="remember"> <span id="dmOptRememberTxt"></span></label>
                     <label class="dm-radio"><input type="radio" name="dmMode" value="export"> <span id="dmOptExportTxt"></span></label>
-                    <label class="dm-radio"><input type="radio" name="dmMode" value="both" checked=""> <span id="dmOptBothTxt"></span></label>
+                    <label class="dm-radio"><input type="radio" name="dmMode" value="both" checked> <span id="dmOptBothTxt"></span></label>
                     <div style="margin-top: 12px;"><button type="button" id="dmApplyBtn" class="sort-toggle-btn" style="min-width: 200px;">✅</button></div>
                 </div>
             </div>
@@ -5564,4 +5636,6 @@ function scrollToTop() {
     setTimeout(unlock, 3000);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-</script></body></html>
+</script>
+</body>
+</html>
