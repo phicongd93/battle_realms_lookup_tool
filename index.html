@@ -1859,6 +1859,8 @@
                     <div class="sticky-settings-menu" id="stickySettingsMenu">
                         <button type="button" class="stg-reset" id="stgReset">↺ Restore defaults</button>
                         <label class="stg-opt"><input type="checkbox" id="stgAutoOpen" checked><span id="stgAutoOpenTxt">Auto-open Quick Filters</span></label>
+                        <label class="stg-opt"><input type="checkbox" id="stgAutoScroll" checked><span id="stgAutoScrollTxt">Auto-scroll on filter change</span></label>
+                        <label class="stg-opt"><input type="checkbox" id="stgNoStep"><span id="stgNoStepTxt">Disable step-by-step scroll up</span></label>
                         <label class="stg-opt"><input type="checkbox" id="stgHideHelp"><span id="stgHideHelpTxt">Hide instructions</span></label>
                     </div>
                 </div>
@@ -2808,7 +2810,7 @@ const TRANSLATIONS = {
         magical: "Magical",
         counterTooltipTwoWay: "{attacker} ({atkMode}) deals {deals}% {atkDmg} damage to {target}. Target counters with: Primary ({primTakes}% {primDmg}) and Skill ({skillTakes}% {skillDmg}).",
         counterTooltipOneWay: "{attacker} ({atkMode}) deals {deals}% {atkDmg} damage to {target}, while taking {takes}% {targetDmg} ({targetSource}) in return.",
-        lastUpdate: "BRDL v1.0.7 | Last update:",
+        lastUpdate: "BRDL v1.0.9 | Last update:",
         korilImmunityNote: " (Passive immunity to ranged attacks, except Musketeer)",
         rangedImmuneNote: "Passive immunity to ranged attacks",
         rangedImmuneExcept: ", except ",
@@ -2837,6 +2839,8 @@ const TRANSLATIONS = {
         settingsTip: "Settings",
         stgReset: "Restore defaults",
         stgAutoOpen: "Auto-open Quick Filters",
+        stgAutoScroll: "Auto-scroll on filter change",
+        stgNoStep: "Disable step-by-step scroll up",
         stgHideHelp: "Hide instructions",
         pinTip: "Pin: keep Quick Filters open",
         unpinTip: "Unpin Quick Filters",
@@ -2928,7 +2932,7 @@ const TRANSLATIONS = {
         magical: "Phép",
         counterTooltipTwoWay: "{attacker} ({atkMode}) gây {deals}% sát thương {atkDmg} lên {target}. Mục tiêu phản công bằng: Đòn chính ({primTakes}% {primDmg}) và Kỹ năng ({skillTakes}% {skillDmg}).",
         counterTooltipOneWay: "{attacker} ({atkMode}) gây {deals}% sát thương {atkDmg} lên {target}, nhưng cũng nhận lại {takes}% sát thương {targetDmg} ({targetSource}) từ mục tiêu.",
-        lastUpdate: "BRDL v1.0.7 | Cập nhật lần cuối:",
+        lastUpdate: "BRDL v1.0.9 | Cập nhật lần cuối:",
         korilImmunityNote: " (Nội tại miễn nhiễm đòn đánh xa, ngoại trừ Xạ thủ Musketeer)",
         rangedImmuneNote: "Nội tại miễn nhiễm đòn đánh xa",
         rangedImmuneExcept: ", ngoại trừ ",
@@ -2957,6 +2961,8 @@ const TRANSLATIONS = {
         settingsTip: "Cài đặt",
         stgReset: "Đặt lại mặc định",
         stgAutoOpen: "Tự mở Bộ Lọc Nhanh",
+        stgAutoScroll: "Tự động cuộn khi đổi bộ lọc",
+        stgNoStep: "Tắt cuộn lên từng bậc",
         stgHideHelp: "Ẩn hướng dẫn",
         pinTip: "Ghim: giữ thanh Bộ Lọc Nhanh luôn mở",
         unpinTip: "Bỏ ghim thanh Bộ Lọc Nhanh",
@@ -3013,6 +3019,8 @@ let isMainTabNavVisible = true;
 let isBarPinned = true;
 let settingsAutoOpen = true; // cài đặt: tự mở Quick Filters khi chuyển tab (không áp dụng cho tab Database Changes)
 let settingsHideHelp = false; // cài đặt: ẩn hộp hướng dẫn của mọi tab
+let settingsAutoScroll = true; // cài đặt: tự cuộn tới đầu kết quả khi đổi bộ lọc
+let settingsNoStepScroll = false; // cài đặt: nút Back to top cuộn thẳng lên đầu trang (không dừng ở các vị trí neo)
 let stickyHoldOpen = false; // nút ghim: giữ thanh sticky luôn mở (không lưu qua lần tải lại)
 let ignoreScrollCollapseUntil = 0; // đến thời điểm này (ms) thì bỏ qua việc tự thu gọn thanh sticky / đóng dropdown do cuộn trang
 
@@ -3348,7 +3356,11 @@ function suppressScrollCollapse(ms = 1000) {
     stickyBarEl.addEventListener(ev, () => { if (!isStickyCollapsed) suppressScrollCollapse(); }, true);
 });
 
-// Sau khi đổi bộ lọc: nếu đầu vùng kết quả đang nằm khuất phía trên thanh, cuộn ngay về đầu vùng kết quả.
+// Vị trí cuộn (scrollY) để đầu phần tử nằm ngay dưới thanh sticky (cách 8px)
+function scrollYFor(el, barBottom) {
+    return Math.max(0, Math.round(window.scrollY + el.getBoundingClientRect().top - barBottom - 8));
+}
+
 // Mốc dừng khi cuộn sau đổi bộ lọc: đầu vùng kết quả của tab; riêng tab Database Changes lấy đầu danh sách (bảng) khác biệt.
 function resultsAnchorEl() {
     if (activeTabId === 'tabDbDiff') {
@@ -3357,16 +3369,59 @@ function resultsAnchorEl() {
     }
     return document.getElementById(activeTabId);
 }
+// Sau khi đổi bộ lọc: cuộn (lên hoặc xuống) để đầu vùng kết quả nằm ngay dưới thanh sticky. Tắt được bằng cài đặt "Tự động cuộn khi đổi bộ lọc".
 function alignToResultsTop() {
+    if (!settingsAutoScroll) return;
     const area = resultsAnchorEl();
-    if (!area || window.scrollY <= 0) return;
+    if (!area) return;
     const barBottom = stickyBarEl.getBoundingClientRect().bottom;
-    const top = area.getBoundingClientRect().top;
-    if (top >= barBottom) return;
+    const target = scrollYFor(area, barBottom);
+    if (Math.abs(target - window.scrollY) < 2) return;
     window.cardScrollLock = true;
     setTimeout(() => { window.cardScrollLock = false; }, 400);
     suppressScrollCollapse();
-    window.scrollTo({ top: Math.max(0, window.scrollY + top - barBottom - 8), behavior: 'auto' });
+    window.scrollTo({ top: target, behavior: 'auto' });
+    // Sau khi cuộn, thanh sticky có thể đổi chiều cao vài px (hàng nút tab nhỏ hiện ra khi thanh tab lớn khuất): căn lại 1 lần
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        const t2 = scrollYFor(area, stickyBarEl.getBoundingClientRect().bottom);
+        if (Math.abs(t2 - window.scrollY) >= 2) { suppressScrollCollapse(); window.scrollTo({ top: t2, behavior: 'auto' }); }
+    }));
+}
+
+// ===== NÚT BACK TO TOP: cuộn lên từng bậc =====
+// Các bậc (từ thấp lên cao): tab 1-3 = đầu kết quả, đầu trang; tab 4 = đầu bảng chi tiết, đầu kết quả (#dbDiffOutput), đầu trang.
+// Bấm liên tiếp khi đang cuộn mượt thì tính tiếp từ đích đang đến (bttPendingY), không tính từ vị trí giữa chừng.
+let bttPendingY = null;
+function backToTopTargets(barBottom) {
+    const els = activeTabId === 'tabDbDiff'
+        ? [document.getElementById('ddListCard'), document.getElementById('dbDiffOutput')]
+        : [document.getElementById(activeTabId)];
+    const ys = [];
+    els.forEach(el => { if (el) ys.push(scrollYFor(el, barBottom)); });
+    return ys.filter((y, i) => y > 8 && ys.indexOf(y) === i).sort((p, q) => q - p);
+}
+function scrollToTop() {
+    // Thanh sticky sắp tự thu gọn khi cuộn: thu gọn trước để tính vị trí neo theo đúng chiều cao thanh lúc đến nơi (đang ghim thì giữ nguyên)
+    if (!isStickyCollapsed && !stickyHoldOpen) {
+        stickyBarEl.style.transition = 'none'; // đo ngay chiều cao thanh đã thu gọn, không chờ hiệu ứng padding
+        setStickyCollapsed(true);
+        stickyBarEl.getBoundingClientRect();
+        stickyBarEl.style.transition = '';
+    }
+    const base = bttPendingY !== null ? bttPendingY : window.scrollY;
+    let target = 0;
+    if (!settingsNoStepScroll) {
+        const next = backToTopTargets(stickyBarEl.getBoundingClientRect().bottom).find(y => y < base - 8);
+        if (next !== undefined) target = next;
+    }
+    bttPendingY = target;
+    // Trong lúc cuộn mượt, tạm tắt bù scroll (scrollBy sẽ làm hủy cuộn mượt đang chạy)
+    window.cardScrollLock = true;
+    const unlock = () => { window.cardScrollLock = false; bttPendingY = null; };
+    clearTimeout(window.bttUnlockTimer);
+    window.addEventListener('scrollend', unlock, { once: true });
+    window.bttUnlockTimer = setTimeout(unlock, 3000);
+    window.scrollTo({ top: target, behavior: 'smooth' });
 }
 stickyBarEl.addEventListener('change', (e) => {
     if (e.target && e.target.matches && e.target.matches('select, .msel')) requestAnimationFrame(alignToResultsTop);
@@ -3523,7 +3578,7 @@ function setLanguage(lang) {
     
     const footerDiv = document.querySelector('footer div:first-child');
     if (footerDiv) {
-        footerDiv.textContent = `${t.lastUpdate} 21/11/2026`;
+        footerDiv.textContent = `${t.lastUpdate} 22/11/2026`;
     }
     
     populateLookupUnits();
@@ -3536,7 +3591,7 @@ function setLanguage(lang) {
 
 // Quy tắc cũ (dành cho mảng RAW_UNITS chưa có cờ). Mảng UPDATE... mang cờ riêng lấy từ file quy tắc Excel.
 // ===== MENU CÀI ĐẶT (bánh răng), NÚT GHIM THANH STICKY, NÚT XÓA Ô NHẬP (v1.0.4) =====
-// Cài đặt lưu ở localStorage 'brSettings' = {autoOpen, hideHelp}. Ghim (stickyHoldOpen) không lưu qua lần tải lại.
+// Cài đặt lưu ở localStorage 'brSettings' = {autoOpen, hideHelp, autoScroll, noStepScroll}. Ghim (stickyHoldOpen) không lưu qua lần tải lại.
 // Biến trạng thái khai báo ở js_20; setStickyCollapsed (js_30) từ chối thu gọn khi đang ghim.
 const SETTINGS_STORE_KEY = 'brSettings';
 
@@ -3547,16 +3602,20 @@ function loadSettings() {
         const o = JSON.parse(localStorage.getItem(SETTINGS_STORE_KEY) || '{}') || {};
         settingsAutoOpen = o.autoOpen !== false;
         settingsHideHelp = o.hideHelp === true;
+        settingsAutoScroll = o.autoScroll !== false;
+        settingsNoStepScroll = o.noStepScroll === true;
     } catch (e) { /* localStorage không khả dụng: dùng mặc định */ }
 }
 function saveSettings() {
-    try { localStorage.setItem(SETTINGS_STORE_KEY, JSON.stringify({ autoOpen: settingsAutoOpen, hideHelp: settingsHideHelp })); } catch (e) {}
+    try { localStorage.setItem(SETTINGS_STORE_KEY, JSON.stringify({ autoOpen: settingsAutoOpen, hideHelp: settingsHideHelp, autoScroll: settingsAutoScroll, noStepScroll: settingsNoStepScroll })); } catch (e) {}
 }
 function applySettings() {
     document.body.classList.toggle('hide-help', settingsHideHelp);
-    const a = stgEl('stgAutoOpen'), h = stgEl('stgHideHelp');
+    const a = stgEl('stgAutoOpen'), h = stgEl('stgHideHelp'), s = stgEl('stgAutoScroll'), n = stgEl('stgNoStep');
     if (a) a.checked = settingsAutoOpen;
     if (h) h.checked = settingsHideHelp;
+    if (s) s.checked = settingsAutoScroll;
+    if (n) n.checked = settingsNoStepScroll;
 }
 
 function closeSettingsMenu() {
@@ -3586,6 +3645,8 @@ function renderSettingsTexts() {
     const set = (id, txt) => { const e = stgEl(id); if (e) e.textContent = txt; };
     set('stgReset', '↺ ' + t.stgReset);
     set('stgAutoOpenTxt', t.stgAutoOpen);
+    set('stgAutoScrollTxt', t.stgAutoScroll);
+    set('stgNoStepTxt', t.stgNoStep);
     set('stgHideHelpTxt', t.stgHideHelp);
     const g = stgEl('stickyGearBtn');
     if (g) { g.title = t.settingsTip; g.setAttribute('aria-label', t.settingsTip); }
@@ -3598,13 +3659,18 @@ function initSettingsMenu() {
     renderSettingsTexts();
     stgEl('stickyGearBtn').addEventListener('click', () => { if (!isStickyCollapsed) toggleSettingsMenu(); }); // đang thu gọn: để handler của thanh mở thanh ra
     stgEl('stgAutoOpen').addEventListener('change', e => { settingsAutoOpen = e.target.checked; saveSettings(); });
+    stgEl('stgAutoScroll').addEventListener('change', e => { settingsAutoScroll = e.target.checked; saveSettings(); });
+    stgEl('stgNoStep').addEventListener('change', e => { settingsNoStepScroll = e.target.checked; saveSettings(); });
     stgEl('stgHideHelp').addEventListener('change', e => {
         settingsHideHelp = e.target.checked;
         suppressScrollCollapse(1200); // ẩn/hiện hộp hướng dẫn làm trang co giãn, trình duyệt có thể bù cuộn
         applySettings(); saveSettings();
+        window.cardScrollLock = true; setTimeout(() => { window.cardScrollLock = false; }, 400);
+        window.scrollTo({ top: 0, behavior: 'auto' }); // tick hoặc bỏ tick đều cuộn về đầu trang
+        lastScrollY = window.scrollY;
     });
     stgEl('stgReset').addEventListener('click', () => {
-        settingsAutoOpen = true; settingsHideHelp = false;
+        settingsAutoOpen = true; settingsHideHelp = false; settingsAutoScroll = true; settingsNoStepScroll = false;
         suppressScrollCollapse(1200);
         applySettings(); saveSettings();
     });
@@ -5584,7 +5650,7 @@ function bootApp() {
 </script>
 
 <footer style="text-align: center; color: var(--text-sub); margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--border-1); font-size: 0.85em;">
-    <div>BRDL v1.0.7 | Last update: 21/11/2026</div>
+    <div>BRDL v1.0.9 | Last update: 22/11/2026</div>
     <div style="margin-top: 5px; color: var(--accent-color); font-weight: bold;">@phicongd93</div>
 </footer>
 
@@ -5628,14 +5694,6 @@ function bootApp() {
 <script>
 try { window.BR_PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML; } catch (e) { window.BR_PRISTINE_HTML = ''; }
 bootApp();
-function scrollToTop() {
-    // Trong lúc cuộn mượt về đầu trang, tạm tắt bù scroll (scrollBy sẽ làm hủy cuộn mượt đang chạy)
-    window.cardScrollLock = true;
-    const unlock = () => { window.cardScrollLock = false; };
-    window.addEventListener('scrollend', unlock, { once: true });
-    setTimeout(unlock, 3000);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
 </script>
 </body>
 </html>
