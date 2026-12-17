@@ -21,5 +21,5 @@ function armorLegendHtml(t) {
 function noUnitsHtml(t) { return `<div class="no-attacker-msg">${t.noUnits}</div>`; }
 // HTML icon của đơn vị (tự ẩn nếu chưa có file ảnh trong images/units/)
 function unitIconHtml(unitId) {
-    return `<img class="unit-icon" src="images/units/${escHtml(unitId)}.png" alt="" loading="lazy" onerror="this.style.display='none'">`;
+    return `<img class="unit-icon" src="images/${escHtml(unitId)}.png" alt="" loading="lazy" onerror="this.style.display='none'">`;
 }
