@@ -25,7 +25,7 @@ body {
 /* Lớp phủ sáng hơn khi chuyển sang Light Theme */
 :root[data-theme="light"] body {
     background-image:
-        linear-gradient(rgba(236, 238, 244, 0.6), rgba(236, 238, 244, 0.7)),
+        linear-gradient(rgba(236, 238, 244, 1), rgba(236, 238, 244, 1)),
         url("../images/bg.png");
 }
 
