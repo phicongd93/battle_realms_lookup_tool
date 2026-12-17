@@ -203,7 +203,7 @@ async function buildExportHtml() {
         BR_DATASETS.forEach(ds => (ds.units || []).forEach(u => { if (u.id) allIds.add(u.id); }));
         for (const id of allIds) {
             for (const ext of ['png', 'webp', 'jpg']) {
-                const path = `images/units/${id}.${ext}`;
+                const path = `images/${id}.${ext}`;
                 const dataUrl = await toDataUrl(path);
                 if (dataUrl) { unitImgMap[path] = dataUrl; break; }
             }
