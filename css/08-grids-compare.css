@@ -1,0 +1,159 @@
+/* ======================================================================
+   CSS MODULE: grids-compare — Lưới đáp ứng và Tab 3 (so sánh 1v1)
+   ====================================================================== */
+/* Lưới theo số tộc / số loại sát thương đang chọn */
+.clan-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.clan-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) {
+    .clan-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 550px) {
+    .clan-grid.cols-2, .clan-grid.cols-3 { grid-template-columns: 1fr; }
+}
+.dmg-5-grid.n1 { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+.dmg-5-grid.n2 { grid-template-columns: repeat(2, 1fr); }
+.dmg-5-grid.n3 { grid-template-columns: repeat(3, 1fr); }
+.dmg-5-grid.n4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1050px) {
+    .dmg-5-grid.n4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 650px) {
+    .dmg-5-grid.n3, .dmg-5-grid.n4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 450px) {
+    .dmg-5-grid.n2, .dmg-5-grid.n3, .dmg-5-grid.n4 { grid-template-columns: 1fr; }
+}
+/* Khi có 6 loại sát thương (thêm Fire): xếp lưới 2 hàng x 3 cột trên PC, mỗi cột rộng bằng 1/3 khung */
+.dmg-5-grid.n6 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 650px) {
+    .dmg-5-grid.n6 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 450px) {
+    .dmg-5-grid.n6 { grid-template-columns: 1fr; }
+}
+
+/* ===== Chiều rộng cột cố định (desktop) =====
+   4 cột = 1/4 khung; ít hơn 4 cột (1-3) = mỗi cột 1/3 khung, căn giữa. Khung = bề rộng thẻ. */
+@media (min-width: 901px) {
+    /* Tab 1, hiển thị 2 tộc */
+    .clan-grid.cols-2 { grid-template-columns: repeat(2, calc((100% - 24px) / 3)); justify-content: center; }
+    /* Tab 1, hiển thị 1 tộc: các nhóm Tier xếp cạnh nhau, mỗi nhóm 1/3 khung */
+    .single-clan-tiers-grid.cols-2 { grid-template-columns: repeat(2, calc((100% - 32px) / 3)) !important; justify-content: center; max-width: none; }
+    .single-clan-tiers-grid.cols-1 { grid-template-columns: calc((100% - 32px) / 3) !important; justify-content: center; max-width: none; }
+}
+@media (min-width: 1051px) {
+    /* Tab 2, hiển thị 1 tộc: 1-2 loại sát thương */
+    .dmg-5-grid.n1 { grid-template-columns: calc((100% - 24px) / 3); justify-content: center; max-width: none; }
+    .dmg-5-grid.n2 { grid-template-columns: repeat(2, calc((100% - 24px) / 3)); justify-content: center; }
+}
+
+/* ===== Mobile ngang (641px - 1000px; <=640 là mobile dọc, >1000 là tablet/PC) =====
+   Lấy bề rộng làm chuẩn. >= 3 cột: lưới 3 cột mỗi hàng, mỗi cột 1/3 khung, dồn trái (không căn giữa); riêng 4 cột: lưới 2x2, mỗi cột 1/2 khung.
+   < 3 cột (1-2): xếp ngang 1 hàng, căn giữa, mỗi cột 1/2 khung. Áp cho lưới ở cấp thẻ (tab 1: tộc / nhóm Tier; tab 2: tộc / loại sát thương).
+   Lưới tộc nằm TRONG nhóm Tier (tab 1, hiển thị 1 tộc) không thuộc quy tắc này, giữ nguyên. */
+@media (min-width: 641px) and (max-width: 1000px) {
+    /* 4 cột (4 tộc / 4 loại sát thương): lưới 2x2, mỗi cột 1/2 khung */
+    .target-card > .clan-grid, .target-card .tier-panel > .clan-grid, .target-card > .dmg-5-grid.n4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: start; max-width: none; margin: 0;
+    }
+    .target-card > .clan-grid.cols-3, .target-card .tier-panel > .clan-grid.cols-3,
+    .target-card > .dmg-5-grid, .target-card > .dmg-5-grid.n3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: start; max-width: none; margin: 0;
+    }
+    .target-card > .clan-grid.cols-2, .target-card .tier-panel > .clan-grid.cols-2, .target-card > .dmg-5-grid.n2 {
+        grid-template-columns: repeat(2, calc((100% - 12px) / 2)); justify-content: center; max-width: none; margin: 0;
+    }
+    .target-card > .clan-grid.cols-1, .target-card .tier-panel > .clan-grid.cols-1, .target-card > .dmg-5-grid.n1 {
+        grid-template-columns: calc((100% - 12px) / 2); justify-content: center; max-width: none; margin: 0;
+    }
+    .target-card > .single-clan-tiers-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; justify-content: start; max-width: none; }
+    .target-card > .single-clan-tiers-grid.cols-2 { grid-template-columns: repeat(2, calc((100% - 16px) / 2)) !important; justify-content: center; max-width: none; }
+    .target-card > .single-clan-tiers-grid.cols-1 { grid-template-columns: calc((100% - 16px) / 2) !important; justify-content: center; max-width: none; }
+}
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 768px) {
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 769px - 1000px vẫn 2 cột nhưng bảng giáp 5 cột + padding thẻ cần tối thiểu ~782px (rộng hơn khung chứa ở 769-821px) => trang tràn ngang.
+   Thu gọn padding thẻ/ô bảng ở dải này và cho cột co được (minmax(0,1fr)). */
+@media (min-width: 769px) and (max-width: 1000px) {
+    .comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .unit-card-comp { padding: 12px 8px; min-width: 0; }
+    .unit-card-comp .stats-table th, .unit-card-comp .stats-table td { padding: 6px 3px; font-size: 0.74em; }
+}
+
+.unit-card-comp {
+    background-color: var(--surface-3);
+    border-radius: 10px;
+    padding: 18px;
+    border: 2px solid var(--border-1);
+}
+
+.unit-card-comp.winner {
+    border-color: var(--green);
+    box-shadow: 0 0 15px rgba(92, 184, 92, 0.3);
+}
+
+.unit-card-comp.loser {
+    border-color: var(--red-strong);
+    box-shadow: 0 0 15px rgba(217, 83, 79, 0.2);
+}
+
+.unit-card-comp.tie {
+    border-color: var(--amber);
+}
+
+.verdict-banner {
+    background-color: var(--verdict-bg);
+    border-radius: 10px;
+    padding: 20px;
+    border-left: 6px solid var(--accent-color);
+    margin-top: 20px;
+}
+
+.verdict-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.verdict-detail {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: var(--text-main);
+}
+
+.advantage-box {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.85em;
+    margin-top: 6px;
+}
+
+.advantage-box-skill {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.85em;
+    margin-top: 6px;
+    background-color: rgba(146, 53, 168, 0.2);
+    color: var(--purple-text);
+    border: 1px solid #9235a8;
+}
+
+.adv-strong { background-color: rgba(92, 184, 92, 0.2); color: var(--green); border: 1px solid var(--green); }
+.adv-weak { background-color: rgba(217, 83, 79, 0.2); color: var(--red); border: 1px solid var(--red-strong); }
+.adv-equal { background-color: rgba(240, 173, 78, 0.2); color: var(--amber); border: 1px solid var(--amber); }

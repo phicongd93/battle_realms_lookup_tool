@@ -1,0 +1,83 @@
+/* ======================================================================
+   CSS MODULE: base-layout — Nền trang, khung chính, nút ngôn ngữ, tiêu đề
+   ====================================================================== */
+/* Luôn chừa chỗ thanh cuộn dọc. Trang ngắn (tab 3 khi ẩn hướng dẫn, tab 4 chưa có kết quả) không có thanh cuộn => khung rộng ra ~15px và nội dung căn giữa bị lệch phải (chỉ PC, thanh cuộn không đè lên nội dung (overlay scrollbar)). */
+html { overflow-y: scroll; scrollbar-gutter: stable; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    /* Thêm ảnh nền với lớp phủ tối nhẹ để chữ luôn rõ nét */
+    background-image:
+        linear-gradient(rgba(18, 18, 20, 0), rgba(18, 18, 20, 0)),
+        url("../images/bg.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    padding-top: 68px;
+}
+
+/* Lớp phủ sáng hơn khi chuyển sang Light Theme */
+:root[data-theme="light"] body {
+    background-image:
+        linear-gradient(rgba(236, 238, 244, 1), rgba(236, 238, 244, 1)),
+        url("../images/bg.png");
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.lang-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.lang-btn {
+    background-color: var(--card-bg);
+    color: var(--text-sub);
+    border: 1px solid var(--border-2);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+.lang-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--text-strong);
+}
+.lang-btn.active {
+    background-color: var(--accent-color);
+    color: var(--on-accent);
+    border-color: var(--accent-color);
+}
+/* Tô sáng sẵn nút Tiếng Việt và ẩn tạm nội dung chưa dịch lúc mới tải trang. */
+:root[data-lang="vi"] #langEnBtn { background-color: var(--card-bg); color: var(--text-sub); border-color: var(--border-2); }
+:root[data-lang="vi"] #langViBtn { background-color: var(--accent-color); color: var(--on-accent); border-color: var(--accent-color); }
+:root[data-lang="vi"]:not(.lang-ready) .container > :not(.lang-container) { visibility: hidden; }
+
+h1 {
+    text-align: center;
+    color: var(--accent-color);
+    margin-bottom: 5px;
+    font-size: 2.2em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+p.subtitle {
+    text-align: center;
+    color: var(--text-sub);
+    margin-bottom: 25px;
+    font-size: 0.95em;
+}

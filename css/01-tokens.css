@@ -1,0 +1,81 @@
+/* ======================================================================
+   CSS MODULE: tokens — Biến màu & chủ đề Sáng/Tối
+   ====================================================================== */
+:root {
+    color-scheme: dark;
+    --bg-color: #121214;
+    --card-bg: #1e1e24;
+    --accent-color: #e5a93b;
+    --accent-hover: #f3bc52;
+    --on-accent: #121214;
+    --text-main: #e0e0e0;
+    --text-sub: #a0a0a0;
+    --text-strong: #ffffff;
+    --text-ccc: #cccccc;
+    --text-aaa: #aaaaaa;
+    --text-777: #777777;
+    --dragon-color: #d85427;
+    --serpent-color: #b32424;
+    --lotus-color: #9235a8;
+    --wolf-color: #279646;
+    --surface-2: #2b2b36;
+    --surface-3: #1a1a22;
+    --panel: #17171d;
+    --item-bg: #242430;
+    --rules-bg: #18181c;
+    --th-bg: #262630;
+    --verdict-bg: #252532;
+    --badge-bg: #333333;
+    --border-1: #333333;
+    --border-2: #444444;
+    --border-3: #555555;
+    --border-panel: #2d2d38;
+    --sticky-bg: rgba(30, 30, 36, 0.6);
+    --sticky-bg-hover: rgba(42, 42, 52, 0.9);
+    --shadow-rgb: 0, 0, 0;
+    --green: #5cb85c;
+    --amber: #f0ad4e;
+    --red: #ff6b6b;
+    --red-strong: #d9534f;
+    --purple-text: #d18ce0;
+    --hl-color: #4dd0e1;
+    --hl-bg: rgba(77, 208, 225, 0.14);
+}
+
+/* LIGHT THEME */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg-color: #eceef4;
+    --card-bg: #ffffff;
+    --accent-color: #a86400;
+    --accent-hover: #c27508;
+    --on-accent: #ffffff;
+    --text-main: #23252e;
+    --text-sub: #5d6270;
+    --text-strong: #14161c;
+    --text-ccc: #3a3e4a;
+    --text-aaa: #6a6e7a;
+    --text-777: #7b7f8b;
+    --surface-2: #f3f4f9;
+    --surface-3: #eff1f6;
+    --panel: #f5f6fa;
+    --item-bg: #ffffff;
+    --rules-bg: #f7f4ec;
+    --th-bg: #e8eaf1;
+    --verdict-bg: #f5f6fa;
+    --badge-bg: #e6e8ef;
+    --border-1: #d6d9e1;
+    --border-2: #c4c8d3;
+    --border-3: #aab0bf;
+    --border-panel: #dcdfe7;
+    --sticky-bg: rgba(255, 255, 255, 0.6);
+    --sticky-bg-hover: rgba(243, 244, 249, 0.9);
+    --shadow-rgb: 90, 100, 130;
+    --green: #2f8f3f;
+    --amber: #b36b00;
+    --red: #d12f2f;
+    --red-strong: #c9302c;
+    --purple-text: #a21fc4;
+    --hl-color: #0095a6;
+    --hl-bg: rgba(0, 114, 127, 0.12);
+}

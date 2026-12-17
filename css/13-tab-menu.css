@@ -1,0 +1,110 @@
+/* ======================================================================
+   CSS MODULE: tab-menu — Menu tab và dãy tab gần đây
+   ====================================================================== */
+#stickyBarTitle { white-space: nowrap; flex: 0 0 auto; }
+.sticky-bar-actions { flex: 0 0 auto; }
+
+.tab-menu-wrap { position: relative; display: flex; flex: 0 0 auto; }
+.tab-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 18px;
+    background-color: var(--card-bg);
+    color: var(--text-sub);
+    border: 1px solid var(--border-1);
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+.tab-menu-btn .menu-icon { font-size: 1.1em; line-height: 1; }
+.tab-menu-btn:hover, .tab-menu-btn.open { border-color: var(--accent-color); color: var(--text-strong); }
+.tab-menu-btn.open { background-color: var(--surface-2); }
+
+.sticky-tab-pills .tab-menu-btn {
+    padding: 4px 10px;
+    font-size: 0.8em;
+    border-radius: 6px;
+    background-color: var(--surface-2);
+    border-color: var(--border-2);
+}
+.sticky-tab-pills .tab-menu-btn:hover, .sticky-tab-pills .tab-menu-btn.open { border-color: var(--accent-color); }
+
+.recent-tabs-viewport {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.sticky-tab-pills .recent-tabs-viewport { gap: 0; }
+.recent-tabs-viewport .tab-row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.tab-nav.multi-row { flex-wrap: wrap; justify-content: flex-start; row-gap: 8px; }
+.tab-nav.multi-row .recent-tabs-viewport { display: contents; }
+.tab-nav.multi-row .tab-row:first-child { flex: 1 1 0; min-width: 0; }
+.tab-row-extra { display: flex; flex-wrap: nowrap; overflow: hidden; min-width: 0; flex: 0 0 100%; }
+
+.tab-menu-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 230px;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-3);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.7);
+    padding: 6px;
+    z-index: 1200;
+    text-align: left;
+    font-size: 14px;
+    font-weight: normal;
+    text-transform: none;
+    color: var(--text-main);
+}
+.tab-menu-dropdown.open { display: block; }
+.tab-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    margin: 0;
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.tab-menu-item + .tab-menu-item { margin-top: 2px; }
+.tab-menu-item:hover { background-color: var(--surface-2); color: var(--text-strong); }
+.tab-menu-item.active { background-color: var(--accent-color); color: var(--on-accent); }
+.tab-menu-item-check { visibility: hidden; }
+.tab-menu-item.active .tab-menu-item-check { visibility: visible; }
+
+.tab-btn:focus-visible, .sticky-tab-pill:focus-visible, .tab-menu-btn:focus-visible, .tab-menu-item:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: -2px;
+}
+
+.lang-container { flex-wrap: wrap; }
+.lang-btn { white-space: nowrap; }

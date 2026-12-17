@@ -1,0 +1,94 @@
+/* ======================================================================
+   CSS MODULE: press-states — Hiệu ứng nhấn, trạng thái khóa/vô hiệu
+   ====================================================================== */
+/* ===== TẮT NHÁY XANH MẶC ĐỊNH & THAY BẰNG HIỆU ỨNG NHẤN MƯỢT ===== */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 1. Hiệu ứng nhấn cho các nút bấm & thẻ tab (hơi thu nhẹ và sáng viền) */
+.tab-btn, .tab-menu-btn, .sticky-tab-pill, .lang-btn, .sticky-reset-btn,
+.sort-toggle-btn, .dd-btn, .dd-chip, .dd-sort-rev, .msel-btn, .tier-tab-btn,
+.back-to-top-btn, .sticky-gear-btn, .sticky-pin-btn {
+    transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn.is-pressed,
+.tab-menu-btn.is-pressed,
+.sticky-tab-pill.is-pressed,
+.lang-btn.is-pressed,
+.sticky-reset-btn.is-pressed,
+.sort-toggle-btn.is-pressed,
+.dd-btn.is-pressed,
+.dd-chip.is-pressed,
+.dd-sort-rev.is-pressed,
+.msel-btn.is-pressed,
+.tier-tab-btn.is-pressed,
+.back-to-top-btn.is-pressed {
+    transform: scale(0.95);
+    border-color: var(--accent-color);
+}
+
+/* 2. Hiệu ứng nhấn cho các mục trong menu & thẻ đơn vị (đổi nền nhẹ) */
+.tab-menu-item:active, .stg-opt:active, .msel-opt:active, .counter-item:active {
+    background-color: var(--surface-2);
+    transform: scale(0.99);
+}
+
+/* 3. Hiệu ứng khi chạm mở thanh sticky đang thu gọn */
+.sticky-filter-bar.is-collapsed:active {
+    background-color: var(--sticky-bg-hover);
+}
+
+/* Làm mờ, đổi con trỏ chuột và hiện icon khóa (🔒) khi di chuột vào ô bị khóa */
+.sticky-filter-bar .msel.is-disabled .msel-btn,
+.sticky-filter-bar .sort-toggle-btn:disabled,
+.sticky-filter-bar select:disabled,
+.sticky-filter-bar input:disabled,
+.sticky-filter-bar .dd-sort-rev:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sticky-filter-bar .msel.is-disabled .msel-btn,
+.sticky-filter-bar .sort-toggle-btn:disabled {
+    position: relative;
+}
+
+.sticky-filter-bar .msel.is-disabled .msel-btn:hover::after,
+.sticky-filter-bar .sort-toggle-btn:disabled:hover::after {
+    content: "🔒";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95em;
+    background-color: var(--surface-2);
+    padding: 0 3px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+/* Chừa khoảng trống tránh đè lên mũi tên ▾ của ô dropdown checkbox */
+.sticky-filter-bar .msel.is-disabled .msel-btn:hover::after {
+    right: 24px;
+}
+
+/* Hiện icon khóa cho các ô <select> và <input> của Tab 4 (không hỗ trợ ::after trực tiếp) */
+.sticky-filter-bar .select-group.is-locked {
+    position: relative;
+}
+.sticky-filter-bar .select-group.is-locked:hover::after {
+    content: "🔒";
+    position: absolute;
+    right: 24px;
+    bottom: 7px;
+    font-size: 0.9em;
+    background-color: var(--surface-2);
+    padding: 0 3px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+.sticky-filter-bar .select-group.dd-search-group.is-locked:hover::after {
+    right: 32%;
+}

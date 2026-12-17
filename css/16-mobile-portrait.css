@@ -1,0 +1,264 @@
+/* ======================================================================
+   CSS MODULE: mobile-portrait — Tổng hợp CSS cho mobile dọc (<= 640px) và màn rất hẹp
+   ====================================================================== */
+/* ===== TỔNG HỢP TOÀN BỘ CSS CHO MOBILE DỌC (<= 640px) ===== */
+@media (max-width: 640px) {
+    body {
+        padding: 12px;
+        padding-top: 66px;
+    }
+
+    /* 1. Thanh sticky & Header thu gọn */
+    .sticky-filter-bar {
+        --ctl-h: 34px;
+        padding: 10px 12px;
+    }
+    .sticky-filter-bar.is-pinned {
+        width: calc(100% - 24px);
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 1200px;
+        border-radius: 0 0 10px 10px;
+    }
+    .sticky-filter-bar.is-collapsed {
+        padding: 10px 12px;
+    }
+    .sticky-filter-bar .sticky-bar-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        min-height: auto;
+    }
+    .sticky-filter-bar .sticky-bar-title {
+        flex: 0 0 auto;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        gap: 8px;
+        font-size: 0.86em;
+    }
+    .sticky-filter-bar #stickyBarTitle {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    /* Hàng 1: Cụm Tab pill & Nút Menu thu gọn */
+    .sticky-filter-bar .sticky-tab-pills {
+        margin-left: auto !important;
+        gap: 4px;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+    .sticky-filter-bar .sticky-tab-pill {
+        padding: 2px 7px;
+        font-size: 0.84em;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .sticky-filter-bar .tab-menu-btn {
+        padding: 2px 8px;
+        font-size: 0.84em;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .sticky-filter-bar .tab-menu-btn .menu-label {
+        display: none;
+    }
+
+    /* Hàng 2: Nút Ghim, Reset & Gợi ý thu gọn */
+    .sticky-filter-bar .sticky-bar-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px !important;
+    }
+    .sticky-filter-bar .sticky-pin-btn {
+        padding: 1px 5px;
+        font-size: 0.9em;
+        line-height: 1.2;
+    }
+    .sticky-filter-bar .sticky-reset-btn {
+        padding: 2px 8px;
+        font-size: 0.78em;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .sticky-filter-bar .sticky-hint-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: right;
+    }
+
+    /* 2. Cụm Tab chính & Nút Back to Top */
+    .tab-btn, .tab-menu-btn {
+        padding: 9px 14px;
+        font-size: 0.92em;
+        white-space: nowrap;
+    }
+    .back-to-top-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.15em;
+    }
+
+    /* 3. Lưới & Ô điều khiển bên trong Bộ lọc nhanh */
+    .sticky-filter-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 10px !important;
+        width: 100%;
+    }
+    .sticky-filter-group {
+        width: 100%;
+    }
+    .sticky-filter-bar .select-group {
+        min-width: 0;
+        width: 100%;
+    }
+    .sticky-filter-bar select,
+    .sticky-filter-bar .sort-toggle-btn {
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 6px 8px;
+        font-size: 0.85em;
+    }
+    .sticky-filter-bar .select-group > select {
+        padding: 0 26px 0 8px;
+        background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+    }
+    .sticky-filter-bar .dd-sort-row > select {
+        padding: 0 26px 0 8px;
+        background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+    }
+    .sticky-filter-bar input[type="text"],
+    .sticky-filter-bar input[type="number"] {
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 6px 8px;
+        font-size: 0.85em;
+    }
+    .sticky-filter-bar .msel-btn {
+        min-width: 0;
+        padding: 6px 8px;
+        font-size: 0.85em;
+    }
+    .tab-filter-group:not([data-tab="tabCompare"]) .sticky-filter-row > .select-group:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+    .sticky-vs-sep {
+        display: none;
+    }
+
+    /* 4. Ô tìm kiếm Tab 4 (Database Diff) & Bảng hiển thị dạng thẻ */
+    .dd-load-panel .select-group {
+        width: 100%;
+    }
+    .dd-search-group {
+        grid-column: 1 / -1;
+    }
+    .sticky-filter-bar .dd-search-row input[type="text"] {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+    .dd-search-row .msel {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        overflow: hidden;
+    }
+    .dd-search-row .msel-btn {
+        width: 100%;
+        min-width: 0;
+    }
+    .dd-rows-wrap {
+        border: none;
+        overflow-x: visible;
+        border-radius: 0;
+    }
+    .dd-table.dd-rows, .dd-table.dd-rows tbody {
+        display: block;
+        width: 100%;
+    }
+    .dd-table.dd-rows thead {
+        display: none;
+    }
+    .dd-table.dd-rows tr {
+        display: block;
+        margin: 0 0 10px 0;
+        padding: 4px 0;
+        border: 1px solid var(--border-2);
+        border-radius: 8px;
+        background-color: var(--surface-3);
+    }
+    .dd-table.dd-rows td {
+        display: block;
+        position: relative;
+        box-sizing: border-box;
+        min-height: 1.4em;
+        padding: 4px 10px 4px 92px !important;
+        border: none;
+        font-size: 0.9em !important;
+        text-align: left !important;
+        white-space: normal;
+        max-width: none;
+        min-width: 0;
+        word-break: break-word;
+    }
+    .dd-table.dd-rows td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        top: 4px;
+        width: 76px;
+        font-size: 0.85em;
+        font-weight: bold;
+        color: var(--accent-color);
+    }
+    .dd-table.dd-sum {
+        min-width: 540px;
+    }
+    .dd-table.dd-sum th, .dd-table.dd-sum td {
+        white-space: nowrap;
+        word-break: normal;
+    }
+
+    /* 5. Thẻ đơn vị, bảng giáp & tooltip */
+    .stats-table th, .stats-table td {
+        padding: 5px 3px !important;
+        font-size: 0.78em !important;
+    }
+    .info-tooltip {
+        width: 260px !important;
+        max-width: calc(100vw - 32px) !important;
+    }
+    .counter-item-tooltip {
+        width: 240px !important;
+        max-width: calc(100vw - 32px) !important;
+    }
+    .target-card, .unit-card-comp {
+        padding: 14px 10px !important;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .sticky-filter-bar .sticky-bar-actions {
+        gap: 6px !important;
+    }
+    .sticky-filter-bar .sticky-pin-btn {
+        padding: 1px 4px;
+        font-size: 0.85em;
+    }
+    .sticky-filter-bar .sticky-reset-btn {
+        padding: 2px 7px;
+        font-size: 0.74em;
+    }
+    .sticky-filter-bar .sticky-hint-text {
+        font-size: 0.74em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}

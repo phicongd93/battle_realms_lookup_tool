@@ -1,0 +1,168 @@
+/* ======================================================================
+   CSS MODULE: settings-compact — Menu cài đặt, nút ghim, chế độ màn hình nhỏ, chống chạm nhầm, vuốt
+   ====================================================================== */
+.sticky-title-group { position: relative; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.sticky-gear-btn {
+    background: none; border: none; padding: 0 2px; margin: 0;
+    font: inherit; line-height: 1; color: inherit; cursor: pointer; border-radius: 4px;
+}
+.sticky-gear-btn:hover, .sticky-gear-btn[aria-expanded="true"] { opacity: 0.75; }
+.sticky-gear-btn:focus-visible, .sticky-pin-btn:focus-visible, .input-clear-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+
+.sticky-settings-menu {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 230px; max-width: calc(100vw - 32px); box-sizing: border-box;
+    background-color: var(--card-bg); border: 1px solid var(--border-3); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.7); padding: 6px; z-index: 1200;
+    text-align: left; font-size: 14px; font-weight: normal; color: var(--text-main);
+}
+.sticky-settings-menu.open { display: block; }
+.stg-reset {
+    display: block; width: 100%; box-sizing: border-box; margin: 0 0 4px 0; padding: 7px 8px;
+    background-color: var(--surface-2); color: var(--accent-color); border: 1px solid var(--border-2);
+    border-radius: 6px; font-size: 0.9em; font-weight: bold; text-align: left; cursor: pointer;
+}
+.stg-reset:hover { border-color: var(--accent-color); }
+.sticky-settings-menu label.stg-opt {
+    display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 6px; cursor: pointer;
+    color: var(--text-main); font-size: 0.92em; font-weight: normal; white-space: nowrap;
+}
+.sticky-settings-menu label.stg-opt:hover { background-color: var(--surface-2); }
+.stg-opt input { margin: 0; accent-color: var(--accent-color); }
+
+/* Nút ghim (bên trái nút Reset): chỉ hiện khi thanh sticky đang mở */
+.sticky-pin-btn {
+    background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 6px;
+    font-size: 0.95em; line-height: 1; cursor: pointer; opacity: 0.6; transition: all 0.2s ease;
+}
+.sticky-pin-btn:hover { opacity: 1; }
+.sticky-pin-btn.active { opacity: 1; background-color: var(--accent-color); border-color: var(--accent-color); }
+.sticky-filter-bar.is-collapsed .sticky-pin-btn {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Ẩn hướng dẫn của mọi tab */
+body.hide-help .tab-rule-box { display: none !important; }
+
+/* Khóa tải lại trang: chặn kéo-xuống-để-tải-lại của trình duyệt (và hiệu ứng nảy cuối trang). Class đặt trên <html> (phần tử cuộn gốc). */
+html.lock-reload, html.lock-reload body { overscroll-behavior-y: contain; }
+
+/* Ẩn chú thích: nút (i) kèm tooltip Hệ số giáp, tooltip nhãn Tier, tooltip thẻ đơn vị counter */
+body.hide-tips .info-btn,
+body.hide-tips .tier-tab-tooltip,
+body.hide-tips .counter-item-tooltip { display: none !important; }
+
+/* Ô nhập có nút xóa ở cuối (tab 4: ô 6 và ô 9) */
+.sticky-filter-bar .select-group > .clear-wrap, .sticky-filter-bar .dd-search-row > .clear-wrap { position: relative; display: block; width: 100%; min-width: 0; }
+.sticky-filter-bar .clear-wrap > input[type] { width: 100%; min-width: 0 !important; box-sizing: border-box; padding-right: 26px; }
+.clear-wrap > input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.clear-wrap > input[type="number"]::-webkit-inner-spin-button, .clear-wrap > input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.input-clear-btn {
+    position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0;
+    border: none; border-radius: 50%; background: transparent; color: var(--text-sub);
+    font-size: 0.8em; line-height: 1; cursor: pointer;
+}
+.input-clear-btn[hidden] { display: none; }
+.input-clear-btn:hover { background-color: var(--accent-color); color: var(--on-accent); }
+
+/* ===== CHẾ ĐỘ MÀN HÌNH NHỎ: body.compact-mode =====
+   Thanh sticky xuống đáy (phần thân bộ lọc mở LÊN trên phần đầu thanh), ẩn nút Data/Theme/Ngôn ngữ + tiêu đề + phụ đề;
+   3 nút đó nằm trong menu cài đặt (.stg-tools, chỉ hiện ở chế độ này). */
+.stg-tools { display: none; margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--border-1); }
+body.compact-mode .stg-tools { display: block; }
+.stg-tool {
+    display: block; width: 100%; box-sizing: border-box; margin: 0 0 4px 0; padding: 7px 8px;
+    background-color: var(--surface-2); color: var(--text-main); border: 1px solid var(--border-2);
+    border-radius: 6px; font-size: 0.9em; font-weight: bold; text-align: left; cursor: pointer; white-space: nowrap;
+}
+.stg-tool:hover { border-color: var(--accent-color); }
+.stg-tool:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+.stg-tool.active { background-color: var(--accent-color); color: var(--on-accent); border-color: var(--accent-color); }
+.stg-lang-row { display: flex; gap: 4px; }
+.stg-lang-row .stg-tool { margin: 0; flex: 1 1 0; text-align: center; }
+
+body.compact-mode { padding-top: 16px; padding-bottom: 84px; }
+body.compact-mode .lang-container,
+body.compact-mode h1,
+body.compact-mode p.subtitle { display: none; }
+body.compact-mode .sticky-filter-bar { display: flex; flex-direction: column-reverse; }
+body.compact-mode .sticky-filter-bar.is-pinned {
+    top: auto; bottom: 0; border-radius: 10px 10px 0 0;
+    border-bottom: none; border-top: 2px solid var(--accent-color);
+    box-shadow: 0 -6px 20px rgba(var(--shadow-rgb), 0.7);
+}
+body.compact-mode .sticky-bar-body {
+    margin-top: 0; margin-bottom: 12px; padding-top: 0; padding-bottom: 12px;
+    border-top: none; border-bottom: 1px solid var(--border-1);
+    max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); overflow-y: auto;
+}
+body.compact-mode .sticky-bar-body.collapsed {
+    max-height: 0; margin-bottom: 0; padding-bottom: 0; border-bottom-color: transparent; overflow: hidden;
+}
+/* Menu mở LÊN trên (thanh sticky nằm ở đáy) */
+body.compact-mode .sticky-settings-menu {
+    top: auto; bottom: calc(100% + 8px);
+    max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); overflow-y: auto;
+}
+body.compact-mode .sticky-tab-pills .tab-menu-dropdown { top: auto; bottom: calc(100% + 6px); }
+/* Nút Back to top đi theo chiều cao thanh sticky (--bar-h do syncBarHeightVar đo): luôn cách đỉnh thanh 12px ở mọi bề rộng,
+   kẹp lại (cao tối đa = màn hình - 56px) để thanh sticky mở rất cao không đẩy nút ra khỏi màn hình */
+body.compact-mode .back-to-top-btn {
+    bottom: min(calc(var(--bar-h, 50px) + 12px), calc(100vh - 56px));
+    bottom: min(calc(var(--bar-h, 50px) + 12px), calc(100dvh - 56px));
+}
+
+/* ===== CHỐNG CHẠM NHẦM =====
+   Checkbox chỉ hiện ở Chế độ màn hình nhỏ. Lớp tối .anti-mis-overlay phủ toàn màn hình (z 1060, trên nút Back to top 1050)
+   khi body.anti-mis-lock; khung thanh sticky được nâng lên 1070 để nằm TRÊN lớp tối. Cuộn trang vẫn hoạt động (lớp tối không cuộn được). */
+.sticky-settings-menu label.stg-opt.stg-compact-only { display: none; }
+body.compact-mode .sticky-settings-menu label.stg-opt.stg-compact-only { display: flex; }
+.anti-mis-overlay { display: none; position: fixed; inset: 0; z-index: 1060; background: rgba(0, 0, 0, 0.55); -webkit-tap-highlight-color: transparent; }
+body.anti-mis-lock .anti-mis-overlay { display: block; animation: antiMisFade 0.18s ease; }
+body.anti-mis-lock .sticky-filter-wrapper { z-index: 1070; }
+@keyframes antiMisFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== TẮT HIỆU ỨNG THANH STICKY + CHỐNG TRANG CUỘN THEO CÚ VUỐT =====
+   (1) body.no-smooth (checkbox "Tắt hiệu ứng thanh sticky"): thanh sticky không còn transition padding/nền (xem thêm swipeRelease: không trượt nốt).
+   (2) Khi trang đang cuộn quán tính (momentum), trình duyệt coi cú vuốt bắt đầu trên thanh sticky là 'đang cuộn, không hủy được' (touchmove cancelable=false)
+   nên preventDefault() của bộ xử lý vuốt vô tác dụng và trang cuộn theo ngón tay. Giải pháp dứt điểm là khai báo touch-action ngay trên thanh (trình duyệt đọc lúc chạm, trước mọi JS):
+   - mặc định none: cử chỉ bắt đầu trên thanh không bao giờ cuộn trang (thanh mở không ghim dùng cả 2 hướng vuốt để đóng/mở);
+   - .swipe-passthru (thanh đóng hoặc đang ghim; class do updateStickyBarUI đặt): chỉ cú vuốt hướng MỞ bị chặn, hướng ngược lại vẫn cuộn trang như cũ.
+   pan-down = ngón đi LÊN (trang cuộn xuống), pan-up = ngón đi XUỐNG; thanh ở trên mở bằng ngón đi xuống nên cho pan-down; Chế độ màn hình nhỏ (thanh ở đáy) ngược lại;
+   - thân bộ lọc tự cuộn được (.body-scrolls do syncBodyScrollClass đặt) và menu cài đặt ở Chế độ màn hình nhỏ (overflow-y:auto) nhận cuộn dọc của riêng chúng. */
+/* 1. Khi TẮT hiệu ứng: tắt chuyển động + ép nền đặc 100% (kể cả khi rê chuột) */
+body.no-smooth .sticky-filter-bar {
+    transition: none;
+    background-color: var(--card-bg);
+}
+body.no-smooth .sticky-filter-bar.is-collapsed:hover {
+    background-color: var(--surface-2);
+}
+
+/* 2. Khi BẬT hiệu ứng & thanh sticky ĐÓNG (không kéo): bật kính mờ */
+body:not(.no-smooth) .sticky-filter-bar.is-collapsed:not(.is-dragging) {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+/* 3. Khi BẬT hiệu ứng & thanh sticky MỞ (hoặc đang kéo): chuyển sang nền đặc cho dễ đọc bộ lọc và nhẹ GPU */
+body:not(.no-smooth) .sticky-filter-bar:not(.is-collapsed),
+body:not(.no-smooth) .sticky-filter-bar.is-dragging {
+    background-color: var(--card-bg);
+}
+
+/* 4. Hiệu ứng chuyển đổi khi rê chuột vào thanh sticky đang đóng */
+body:not(.no-smooth) .sticky-filter-bar.is-collapsed {
+    transition: padding 0.2s ease, background-color 0.2s ease;
+}
+
+.sticky-filter-bar { touch-action: none; }
+.sticky-filter-bar.swipe-passthru { touch-action: pan-down; }
+body.compact-mode .sticky-filter-bar.swipe-passthru { touch-action: pan-up; }
+/* Chế độ màn hình nhỏ, thanh sticky ĐÓNG (không ghim) = none như trạng thái thanh MỞ (trạng thái này người dùng xác nhận vuốt trơn tru kể cả khi trang đang búng; pan-up thì không). Mất khả năng cuộn trang bằng cách kéo từ thanh đóng (thanh nhỏ nên chấp nhận được). */
+body.compact-mode .sticky-filter-bar.swipe-passthru.is-collapsed { touch-action: none; }
+.sticky-filter-bar.body-scrolls .sticky-bar-body { touch-action: pan-y; }
+.sticky-settings-menu { touch-action: pan-y; }

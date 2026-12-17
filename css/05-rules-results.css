@@ -1,0 +1,27 @@
+/* ======================================================================
+   CSS MODULE: rules-results — Hộp hướng dẫn và khung kết quả
+   ====================================================================== */
+.rules-info {
+    background-color: var(--rules-bg);
+    border-left: 4px solid var(--accent-color);
+    padding: 12px 15px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.88em;
+    color: var(--text-sub);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.result-container {
+    display: grid;
+    gap: 20px;
+}
+
+.target-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(var(--shadow-rgb), 0.3);
+    border-top: 4px solid var(--accent-color);
+    overflow: visible;
+}

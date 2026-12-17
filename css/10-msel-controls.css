@@ -1,0 +1,213 @@
+/* ======================================================================
+   CSS MODULE: msel-controls — Ô dropdown checkbox, badge và kích thước ô điều khiển
+   ====================================================================== */
+.msel { position: relative; display: block; }
+.msel-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    min-width: 195px;
+    font-size: 0.92em;
+    font-family: inherit;
+    text-align: left;
+    border-radius: 6px;
+    border: 1px solid var(--border-2);
+    background-color: var(--surface-2);
+    color: var(--text-strong);
+    cursor: pointer;
+}
+.msel-btn:hover, .msel.open .msel-btn { border-color: var(--accent-color); }
+.msel-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+.msel-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.msel-count {
+    flex: 0 0 auto;
+    min-width: 18px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background-color: var(--accent-color);
+    color: var(--on-accent);
+    font-size: 0.8em;
+    font-weight: bold;
+    line-height: 18px;
+    text-align: center;
+}
+.msel-count[hidden] { display: none; }
+.msel-caret { flex: 0 0 auto; opacity: 0.7; }
+
+.msel-panel {
+    position: fixed;
+    z-index: 1300;
+    display: none;
+    overflow: auto;
+    box-sizing: border-box;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-3);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.7);
+    padding: 6px;
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: normal;
+    text-align: left;
+    overscroll-behavior: contain;
+}
+.msel-clear {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 4px 0;
+    padding: 6px 8px;
+    background-color: var(--surface-2);
+    color: var(--accent-color);
+    border: 1px solid var(--border-2);
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+}
+.msel-clear:hover { border-color: var(--accent-color); }
+.msel-panel label.msel-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-main);
+    font-size: 0.92em;
+    font-weight: normal;
+}
+.msel-panel label.msel-opt:hover { background-color: var(--surface-2); }
+.msel-panel .msel-opt input { margin: 0; accent-color: var(--accent-color); }
+
+/* Ô đã được chọn (kể cả giá trị mặc định). */
+.sticky-filter-bar select.has-val,
+.sticky-filter-bar input.has-val,
+.sticky-filter-bar .msel.has-sel .msel-btn {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 1px var(--accent-color);
+}
+.sticky-filter-bar .select-group.is-active > label { color: var(--accent-hover); }
+
+.sticky-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-width: 24px;
+    height: 20px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background-color: var(--accent-color);
+    color: var(--on-accent);
+    font-size: 0.8em;
+    font-weight: bold;
+    line-height: 1;
+}
+.sticky-badge[hidden] {
+    display: inline-flex;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Ô tìm nhanh (tab Database Diff): ô nhập + dropdown chọn cột */
+.dd-search-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); align-items: center; gap: 6px; }
+.dd-search-row .msel { width: 100%; min-width: 0; }
+.dd-search-row .msel-btn { min-width: 0; padding: 0 8px; }
+.sticky-filter-bar .dd-search-row input[type="text"] { min-width: 0; width: 100%; }
+
+/* ===== Ô lọc có chiều rộng CỐ ĐỊNH (không tự giãn theo nội dung đã tick / giá trị dài) =====
+   Chỉ desktop/tablet (>640px); mobile đã dùng lưới 2 cột. Nút sắp xếp cao bằng --ctl-h (36px / 34px) như các ô khác. */
+.sticky-filter-bar .select-group > .sort-toggle-btn { height: var(--ctl-h); font-size: 0.88em; }
+@media (min-width: 641px) {
+    .sticky-filter-bar .select-group { width: 210px; min-width: 0; }
+    .sticky-filter-bar .select-group.dd-search-group { width: 330px; }
+    .sticky-filter-bar .select-group > select,
+    .sticky-filter-bar .select-group > .msel,
+    .sticky-filter-bar .select-group > input,
+    .sticky-filter-bar .select-group > .sort-toggle-btn { width: 100%; min-width: 0; box-sizing: border-box; }
+    .sticky-filter-bar .select-group > .sort-toggle-btn { display: block; padding: 0 8px; line-height: calc(var(--ctl-h) - 2px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sticky-filter-bar .msel-btn { min-width: 0; }
+    .dd-search-row .msel { width: 100%; min-width: 0; }
+    .sticky-filter-bar .dd-search-row input[type="text"] { min-width: 0; width: 100%; }
+}
+
+/* ===== Mọi ô điều khiển trong thanh sticky CÙNG chiều cao + thẳng hàng; ô chọn thường cắt chữ dài bằng "..." ===== */
+.sticky-filter-bar { --ctl-h: 36px; }
+
+.sticky-filter-bar .select-group > select,
+.sticky-filter-bar .select-group > input,
+.sticky-filter-bar .select-group > .sort-toggle-btn,
+.sticky-filter-bar .select-group > .msel > .msel-btn,
+.sticky-filter-bar .dd-search-row input,
+.sticky-filter-bar .select-group > .clear-wrap > input,
+.sticky-filter-bar .dd-search-row .msel-btn { height: var(--ctl-h); box-sizing: border-box; margin: 0; }
+.sticky-filter-bar .select-group > select {
+    -webkit-appearance: none; appearance: none;
+    padding: 0 28px 0 12px;
+    text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+.sticky-filter-bar .select-group > select option { white-space: normal; }
+
+/* ===== Ô tìm nhanh tab 4 = ô nhập : dropdown cột = 7:3 ở MỌI bề rộng (grid 7fr 3fr, xem .dd-search-row ở trên) ===== */
+
+/* ===== Mobile ngang (641px - 1000px): ô lọc tab 1, 2, 4 xếp lưới 3 cột đều, dồn trái => tối đa 3 hàng (tab 4 có 9 ô = 3 hàng). Tab 3 giữ nguyên (1 hàng). ===== */
+@media (min-width: 641px) and (max-width: 1000px) {
+    .sticky-filter-bar .sticky-filter-group:not([data-tab="tabCompare"]) { width: 100%; }
+    .sticky-filter-bar .sticky-filter-group:not([data-tab="tabCompare"]) .sticky-filter-row {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; justify-content: stretch; align-items: end;
+    }
+    .sticky-filter-bar .sticky-filter-group:not([data-tab="tabCompare"]) .sticky-filter-row > .select-group { width: 100%; }
+}
+
+/* ===== PC (> 1000px), tab 4: lưới 2 hàng x 5 cột đều (thẳng cột). 8 ô đầu mỗi ô 1 cột; ô 9 (tìm nhanh = ô nhập + dropdown 7:3) chiếm 2 cột cuối. ===== */
+@media (min-width: 1001px) {
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabDbDiff"] { width: 100%; }
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabDbDiff"] .sticky-filter-row {
+        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; justify-content: stretch; align-items: end;
+    }
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabDbDiff"] .sticky-filter-row > .select-group { width: 100%; }
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabDbDiff"] .sticky-filter-row > .dd-search-group { grid-column: span 2; }
+}
+
+/* ===== Tab 1 có 6 ô lọc (6 x 210px không vừa thanh sticky 1200px): PC (> 1000px) cũng xếp lưới 3 cột đều x 2 hàng, dồn trái (như mobile ngang) ===== */
+@media (min-width: 1001px) {
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabLookup"] { width: 100%; }
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabLookup"] .sticky-filter-row {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; justify-content: stretch; align-items: end;
+    }
+    .sticky-filter-bar .sticky-filter-group[data-tab="tabLookup"] .sticky-filter-row > .select-group { width: 100%; }
+}
+
+/* ===== Ô 8 tab 4 (Sắp xếp) = ô chọn + nút icon đảo thứ tự (⇅) bên phải; nút vuông cao bằng --ctl-h =====
+   Ô chọn nằm trong .dd-sort-row (không còn là con trực tiếp của .select-group) nên lặp lại các quy tắc của ô chọn thường. */
+.sticky-filter-bar .dd-sort-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--ctl-h); gap: 6px; align-items: center; }
+.sticky-filter-bar .dd-sort-row > select {
+    width: 100%; min-width: 0 !important; box-sizing: border-box; height: var(--ctl-h); margin: 0;
+    -webkit-appearance: none; appearance: none;
+    padding: 0 28px 0 12px;
+    text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+.dd-sort-rev {
+    width: var(--ctl-h); height: var(--ctl-h); box-sizing: border-box; margin: 0; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-2); border-radius: 6px;
+    background-color: var(--surface-2); color: var(--accent-color);
+    font-size: 1.05em; font-weight: bold; line-height: 1; cursor: pointer; transition: all 0.2s ease;
+}
+.dd-sort-rev:hover { border-color: var(--accent-color); }
+.dd-sort-rev:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+.dd-sort-rev.active { background-color: var(--accent-color); color: var(--on-accent); border-color: var(--accent-color); }

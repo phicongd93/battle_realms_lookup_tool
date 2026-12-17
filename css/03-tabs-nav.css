@@ -1,0 +1,56 @@
+/* ======================================================================
+   CSS MODULE: tabs-nav — Cụm tab chính, nội dung tab, bảng điều khiển
+   ====================================================================== */
+.tab-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 12px 24px;
+    background-color: var(--card-bg);
+    color: var(--text-sub);
+    border: 1px solid var(--border-1);
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--text-strong);
+}
+
+.tab-btn.active {
+    background-color: var(--accent-color);
+    color: var(--on-accent);
+    border-color: var(--accent-color);
+}
+
+.tab-content {
+    display: none;
+    overflow-anchor: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.control-panel {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(var(--shadow-rgb), 0.5);
+    margin-bottom: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+}

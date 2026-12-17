@@ -1,0 +1,27 @@
+/* ======================================================================
+   CSS MODULE: data-modal — Hộp thoại Dữ liệu và banner cảnh báo
+   ====================================================================== */
+.data-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 2000; align-items: center; justify-content: center; padding: 16px; overscroll-behavior: contain; }
+.data-modal-box { background-color: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-3); border-radius: 12px; width: min(860px, 100%); max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(var(--shadow-rgb), 0.8); }
+.data-modal-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border-1); color: var(--accent-color); font-size: 1.05em; }
+.data-modal-body { padding: 16px; overflow: auto; }
+.dm-row { margin-bottom: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.dm-row select { min-width: 0; width: 100%; max-width: 100%; margin-top: 5px; }
+.dm-row input[type="file"] { margin-top: 5px; max-width: 100%; color: var(--text-main); }
+.dm-title { font-weight: bold; color: var(--accent-color); margin-bottom: 8px; }
+.dm-sep { border: none; border-top: 1px solid var(--border-1); margin: 14px 0; width: 100%; }
+.dm-hint, .dm-status { font-size: 0.85em; color: var(--text-sub); margin-top: 6px; }
+.dm-status { min-height: 1em; }
+.dm-ok { color: var(--green); }
+.dm-warn { color: var(--amber); font-size: 0.88em; margin-top: 8px; }
+.dm-warn ul { margin: 4px 0 0 18px; padding: 0; }
+.dm-err { color: var(--red); }
+.data-issue-banner { display: none; margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--amber); border-left-width: 4px; border-radius: 8px; color: var(--amber); font-size: 0.9em; line-height: 1.5; }
+.data-issue-banner.show { display: block; }
+#dmPreview { width: 100%; margin-top: 8px; font-size: 0.92em; }
+.dm-table-wrap { max-height: 260px; overflow: auto; margin-top: 8px; border: 1px solid var(--border-1); border-radius: 6px; }
+.dm-table-wrap .stats-table { margin-top: 0; }
+.dm-details { margin-top: 8px; }
+.dm-details summary { cursor: pointer; color: var(--accent-color); font-weight: bold; }
+.dm-link-btn { display: inline-block; margin-top: 8px; padding: 6px 12px; text-decoration: none; }
+.dm-radio { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 0.92em; color: var(--text-main); font-weight: normal; cursor: pointer; }
